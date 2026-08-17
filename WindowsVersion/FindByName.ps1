@@ -1,6 +1,14 @@
 # Enhanced Search Script with User Input and Shortcuts Creation
 # Author: Carlos 'ReSird' Barreiro (BarreiroReSird)
-Write-Host "=== Enhanced File/Folder Search ===" -ForegroundColor Green
+
+Write-Host ""
+Write-Host "  ============================================" -ForegroundColor Cyan
+Write-Host "            F I N D B Y N A M E" -ForegroundColor White
+Write-Host "  ============================================" -ForegroundColor Cyan
+Write-Host "  Enhanced File/Folder Search" -ForegroundColor Gray
+Write-Host "  by Carlos 'ReSird' Barreiro" -ForegroundColor Gray
+Write-Host "  ============================================" -ForegroundColor Cyan
+Write-Host ""
 
 # Get user input for search term
 do {
