@@ -32,6 +32,13 @@ A PowerShell script to search for files and folders by name across all drives an
 ## Example
 
 ```
+  ============================================
+            F I N D B Y N A M E
+  ============================================
+  Enhanced File/Folder Search
+  by Carlos 'ReSird' Barreiro
+  ============================================
+
 Enter folder/file name to search for (case insensitive): documents
 Searching for 'documents' in all drives...
 This may take a few minutes...
@@ -39,3 +46,7 @@ This may take a few minutes...
 
 The script will then show all found files/folders and create shortcuts in a folder like:
 `Desktop\Search_Results_20240507_112626`
+
+## Technical Documentation
+
+For a detailed explanation of every command, function, and design decision, see [DESIGN.md](DESIGN.md).
