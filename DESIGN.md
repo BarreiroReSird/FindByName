@@ -2,7 +2,16 @@
 
 ## Overview
 
-FindByName is a PowerShell script that searches for files and folders by name across all filesystem drives on Windows. It displays results with metadata and creates `.lnk` shortcut files on the Desktop for easy access.
+FindByName is a file and folder search utility for Windows, available in PowerShell and Batch variants.
+It searches across all filesystem drives by name, displays results with metadata, and creates `.lnk`
+shortcut files on the Desktop for easy access.
+
+**Author:** Carlos 'ReSird' Barreiro
+**GitHub:** @BarreiroReSird
+
+Both technical variants (PowerShell and Batch) and both language variants (ENG and PT) are authored
+by Carlos Barreiro. If you received this project from a third party, the original source and author
+information can be verified at the GitHub profile @BarreiroReSird.
 
 ---
 

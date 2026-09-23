@@ -1,5 +1,11 @@
+# FindByName - PowerShell version (ENG)
+# Author: Carlos 'ReSird' Barreiro
+# GitHub: @BarreiroReSird
+#
+# Search utility for files and folders across all Windows drives.
+# Creates shortcuts (.lnk) to found items on the Desktop.
+#
 # Enhanced Search Script with User Input and Shortcuts Creation
-# Author: Carlos 'ReSird' Barreiro (BarreiroReSird)
 
 Write-Host ""
 Write-Host "  ============================================" -ForegroundColor Cyan
