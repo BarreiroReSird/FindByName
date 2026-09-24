@@ -1,6 +1,6 @@
 # FindByName
 
-Um utilitario para pesquisar ficheiros e pastas por nome em todas as unidades do Windows e criar atalhos para os resultados.
+Uma ferramenta para pesquisar ficheiros e pastas por nome em todas as unidades do Windows e criar atalhos para os resultados.
 
 **Autor:** Carlos 'ReSird' Barreiro
 **GitHub:** @BarreiroReSird

@@ -2,7 +2,7 @@ REM  FindByName - Versao Batch (PT)
 REM  Autor: Carlos 'ReSird' Barreiro
 REM  GitHub: @BarreiroReSird
 REM
-REM  Utilitario de pesquisa de ficheiros e pastas em todas as unidades do Windows.
+REM  Ferramenta de pesquisa de ficheiros e pastas em todas as unidades do Windows.
 REM  Cria atalhos (.lnk) para os itens encontrados no Ambiente de Trabalho.
 
 @echo off

@@ -2,7 +2,7 @@
 # Autor: Carlos 'ReSird' Barreiro
 # GitHub: @BarreiroReSird
 #
-# Utilitario de pesquisa de ficheiros e pastas em todas as unidades do Windows.
+# Ferramenta de pesquisa de ficheiros e pastas em todas as unidades do Windows.
 # Cria atalhos (.lnk) para os itens encontrados no Ambiente de Trabalho.
 #
 # Script de Pesquisa Avancado com Entrada de Utilizador e Criacao de Atalhos
