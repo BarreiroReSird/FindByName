@@ -11,13 +11,13 @@ Nota importante sobre permissoes de administrador: todas as 4 variantes da ferra
 
 ## Qual ficheiro usar conforme o sistema operativo
 
-- Se tiveres Windows 11, usa PowerShell/PT/FindByName.ps1
-- Se tiveres Windows 10, usa PowerShell/PT/FindByName.ps1
-- Se tiveres Windows 8 ou 8.1, usa PowerShell/PT/FindByName.ps1
-- Se tiveres Windows 7 (com SP1 ou superior), usa PowerShell/PT/FindByName.ps1
-- Se tiveres Windows Vista, podes tentar o PowerShell se o tiveres instalado; em alternativa, usa Batch/PT/FindByName.bat
-- Se tiveres Windows XP, usa Batch/PT/FindByName.bat. Nao uses a versao PowerShell, o Windows XP tem uma versao muito antiga do PowerShell que nao garante que tudo funciona.
-- Se tiveres Windows Server 2003 ou 2008, usa Batch/PT/FindByName.bat
+- Se tiveres Windows 11, usa PT/PowerShell/FindByName.ps1
+- Se tiveres Windows 10, usa PT/PowerShell/FindByName.ps1
+- Se tiveres Windows 8 ou 8.1, usa PT/PowerShell/FindByName.ps1
+- Se tiveres Windows 7 (com SP1 ou superior), usa PT/PowerShell/FindByName.ps1
+- Se tiveres Windows Vista, podes tentar o PowerShell se o tiveres instalado; em alternativa, usa PT/Batch/FindByName.bat
+- Se tiveres Windows XP, usa PT/Batch/FindByName.bat. Nao uses a versao PowerShell, o Windows XP tem uma versao muito antiga do PowerShell que nao garante que tudo funciona.
+- Se tiveres Windows Server 2003 ou 2008, usa PT/Batch/FindByName.bat
 - Se tiveres Windows 2000 ou mais antigo, podes tentar a versao Batch, mas nao foi testada. Algumas funcionalidades como a criacao de atalhos via VBS podem nao existir.
 - Se tiveres Linux (qualquer distribuicao), ainda nao foi desenvolvido um ficheiro para isso. Podes abrir uma issue no perfil GitHub @BarreiroReSird para pedir suporte.
 - Se tiveres macOS, ainda nao foi desenvolvido um ficheiro para isso. Podes abrir uma issue no perfil GitHub @BarreiroReSird para pedir suporte.
@@ -33,16 +33,16 @@ O projeto contem duas versoes da ferramenta, cada uma com dois idiomas. A estrut
 
 ```
 FindByName/
-├── PowerShell/
-│   ├── ENG/
-│   │   └── FindByName.ps1      (Versao PowerShell, idioma Ingles)
-│   └── PT/
-│       └── FindByName.ps1      (Versao PowerShell, idioma Portugues)
-└── Batch/
-    ├── ENG/
-    │   └── FindByName.bat      (Versao Batch, idioma Ingles)
-    └── PT/
-        └── FindByName.bat      (Versao Batch, idioma Portugues)
+├── ENG/
+│   ├── Batch/
+│   │   └── FindByName.bat      (Versao Batch, idioma Ingles)
+│   └── PowerShell/
+│       └── FindByName.ps1      (Versao PowerShell, idioma Ingles)
+└── PT/
+    ├── Batch/
+    │   └── FindByName.bat      (Versao Batch, idioma Portugues)
+    └── PowerShell/
+        └── FindByName.ps1      (Versao PowerShell, idioma Portugues)
 ```
 
 ## Variantes Disponiveis
@@ -73,9 +73,9 @@ Pontos especificos desta variante:
 ### PowerShell
 
 1. Abrir o PowerShell
-2. Navegar ate a pasta onde se encontra o script. Por exemplo, se a pasta for `PowerShell\PT`:
+2. Navegar ate a pasta onde se encontra o script. Por exemplo, se a pasta for `PT\PowerShell`:
    ```
-   cd C:\caminho\para\FindByName\PowerShell\PT
+   cd C:\caminho\para\FindByName\PT\PowerShell
    ```
 3. Executar o script:
    ```
@@ -201,13 +201,13 @@ Para uma explicacao detalhada de cada comando, funcao e decisao de desenho, cons
 
 ## Which file to use depending on your operating system
 
-- If you have Windows 11, use PowerShell/ENG/FindByName.ps1
-- If you have Windows 10, use PowerShell/ENG/FindByName.ps1
-- If you have Windows 8 or 8.1, use PowerShell/ENG/FindByName.ps1
-- If you have Windows 7 (with SP1 or newer), use PowerShell/ENG/FindByName.ps1
-- If you have Windows Vista, you can try PowerShell if it is installed. As an alternative, use Batch/ENG/FindByName.bat
-- If you have Windows XP, use Batch/ENG/FindByName.bat. Do not use the PowerShell version, Windows XP ships with a very old PowerShell version that does not guarantee everything works.
-- If you have Windows Server 2003 or 2008, use Batch/ENG/FindByName.bat
+- If you have Windows 11, use ENG/PowerShell/FindByName.ps1
+- If you have Windows 10, use ENG/PowerShell/FindByName.ps1
+- If you have Windows 8 or 8.1, use ENG/PowerShell/FindByName.ps1
+- If you have Windows 7 (with SP1 or newer), use ENG/PowerShell/FindByName.ps1
+- If you have Windows Vista, you can try PowerShell if it is installed. As an alternative, use ENG/Batch/FindByName.bat
+- If you have Windows XP, use ENG/Batch/FindByName.bat. Do not use the PowerShell version, Windows XP ships with a very old PowerShell version that does not guarantee everything works.
+- If you have Windows Server 2003 or 2008, use ENG/Batch/FindByName.bat
 - If you have Windows 2000 or older, you can try the Batch version, but it has not been tested. Some features such as shortcut creation through VBS may not exist.
 - If you have Linux (any distribution), a file for it has not been developed yet. You can open an issue on the GitHub profile @BarreiroReSird to request support.
 - If you have macOS, a file for it has not been developed yet. You can open an issue on the GitHub profile @BarreiroReSird to request support.
@@ -219,16 +219,16 @@ The project contains two versions of the tool, each with two languages. The fold
 
 ```
 FindByName/
-├── PowerShell/
-│   ├── ENG/
-│   │   └── FindByName.ps1      (PowerShell version, English language)
-│   └── PT/
-│       └── FindByName.ps1      (PowerShell version, Portuguese language)
-└── Batch/
-    ├── ENG/
-    │   └── FindByName.bat      (Batch version, English language)
-    └── PT/
-        └── FindByName.bat      (Batch version, Portuguese language)
+├── ENG/
+│   ├── Batch/
+│   │   └── FindByName.bat      (Batch version, English language)
+│   └── PowerShell/
+│       └── FindByName.ps1      (PowerShell version, English language)
+└── PT/
+    ├── Batch/
+    │   └── FindByName.bat      (Batch version, Portuguese language)
+    └── PowerShell/
+        └── FindByName.ps1      (PowerShell version, Portuguese language)
 ```
 
 ## Available Variants
@@ -259,9 +259,9 @@ Specific points of this variant:
 ### PowerShell
 
 1. Open PowerShell
-2. Navigate to the folder where the script is located. For example, if the folder is `PowerShell\ENG`:
+2. Navigate to the folder where the script is located. For example, if the folder is `ENG\PowerShell`:
    ```
-   cd C:\path\to\FindByName\PowerShell\ENG
+   cd C:\path\to\FindByName\ENG\PowerShell
    ```
 3. Run the script:
    ```
