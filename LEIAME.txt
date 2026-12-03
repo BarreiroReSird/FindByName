@@ -81,8 +81,15 @@ FindByName/
 |   |   |-- FindByName.ps1      (Versao PowerShell, idioma Ingles)
 |   |-- Batch/
 |       |-- FindByName.bat      (Versao Batch, idioma Ingles)
-|-- README.md                   (Documentacao completa em PT e ENG)
+|-- assets/                     (Banner e imagem de demonstracao)
+|-- README.md                   (Documentacao completa em Ingles)
+|-- README.pt.md                (Documentacao completa em Portugues)
+|-- COMECE-AQUI.md              (Guia para principiantes)
 |-- DESIGN.md                   (Documentacao tecnica detalhada)
+|-- CONTRIBUTING.md             (Como contribuir)
+|-- SECURITY.md                 (Politica de seguranca)
+|-- CHANGELOG.md                (Historico de versoes)
+|-- CODE_OF_CONDUCT.md          (Regras da comunidade)
 |-- LICENSE
 |-- LEIAME.txt                  (Este ficheiro, em Portugues)
 |-- README.txt                  (Ficheiro equivalente em Ingles)

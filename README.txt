@@ -82,8 +82,15 @@ FindByName/
 |   |   |-- FindByName.ps1      (PowerShell version, English language)
 |   |-- Batch/
 |       |-- FindByName.bat      (Batch version, English language)
-|-- README.md                   (Full documentation in PT and ENG)
+|-- assets/                     (Banner and demo images)
+|-- README.md                   (Full documentation in English)
+|-- README.pt.md                (Full documentation in Portuguese)
+|-- COMECE-AQUI.md              (Beginner guide in Portuguese)
 |-- DESIGN.md                   (Detailed technical documentation)
+|-- CONTRIBUTING.md             (How to contribute)
+|-- SECURITY.md                 (Security policy)
+|-- CHANGELOG.md                (Version history)
+|-- CODE_OF_CONDUCT.md          (Community rules)
 |-- LICENSE
 |-- README.txt                  (This file, in English)
 |-- LEIAME.txt                  (Equivalent file in Portuguese)

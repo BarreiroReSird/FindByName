@@ -1,5 +1,14 @@
 # LOGS
 
+## 2026-12-03
+
+- Reworked the repository presentation: English-first `README.md`, full Portuguese `README.pt.md` and beginner guide `COMECE-AQUI.md`.
+- Added banner and terminal demo SVGs, plus a 1280x640 social preview PNG, in `assets/`.
+- Added `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md` and `CODE_OF_CONDUCT.md`.
+- Added issue and pull request templates, plus a CI workflow (PSScriptAnalyzer and batch CRLF check).
+- Added `.editorconfig`.
+- Updated `TASKS.md`, `README.txt` and `LEIAME.txt`.
+
 ## 2026-11-24
 
 - Rule: whenever the project is modified, always update all `.md` files and `.git` tracking.
