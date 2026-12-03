@@ -30,6 +30,9 @@ Write-Host "This may take a few minutes..." -ForegroundColor Yellow
 # Initialize results array
 $allResults = @()
 
+# Escape special characters in the term (e.g. * ? [ ]) so they are matched literally
+$namePattern = "*$([System.Management.Automation.WildcardPattern]::Escape($searchTerm))*"
+
 # Get all available drives
 $drives = Get-PSDrive -PSProvider FileSystem
 
@@ -40,9 +43,7 @@ foreach ($drive in $drives) {
     try {
         # Search for folders and files (excluding system folders with low priority)
         $items = Get-ChildItem -Path $drivePath -Recurse -ErrorAction SilentlyContinue | 
-                Where-Object { 
-                    $_.Name -like "*$searchTerm*" -or $_.Name -like "*$($searchTerm.ToLower())*" -or $_.Name -like "*$($searchTerm.ToUpper())*"
-                } |
+                Where-Object { $_.Name -like $namePattern } |
                 Where-Object { 
                     # Skip Windows system folders (low priority)
                     $_.FullName -notlike "*\Windows\*" -and 
@@ -70,9 +71,22 @@ if ($allResults.Count -gt 0) {
         Write-Host ""
     }
     
+    # Safety cap: if there are too many results, ask for confirmation before creating shortcuts
+    $maxResults = 200
+    if ($allResults.Count -gt $maxResults) {
+        Write-Host "`nWarning: $($allResults.Count) items were found (more than $maxResults)." -ForegroundColor Yellow
+        Write-Host "Creating that many shortcuts may take a while and clutter the Desktop." -ForegroundColor Yellow
+        $confirm = Read-Host "Continue? (Y/N)"
+        if ($confirm -ne "Y" -and $confirm -ne "y") {
+            Write-Host "Operation cancelled by the user. No shortcuts were created." -ForegroundColor Red
+            Write-Host "`nSearch completed!" -ForegroundColor Green
+            exit
+        }
+    }
+    
     # Create shortcuts folder on Desktop
     $timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
-    $shortcutsFolder = "$env:USERPROFILE\Desktop\Search_Results_$timestamp"
+    $shortcutsFolder = "$([Environment]::GetFolderPath('Desktop'))\Search_Results_$timestamp"
     
     try {
         New-Item -Path $shortcutsFolder -ItemType Directory -Force | Out-Null

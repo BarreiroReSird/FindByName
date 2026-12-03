@@ -24,25 +24,29 @@ administrator".
 WHICH FILE TO USE DEPENDING ON YOUR OPERATING SYSTEM
 =====================================================
 
-- If you have Windows 11, use PowerShell/ENG/FindByName.ps1
+- Recommended for everyone: double-click FindByName.bat at the
+  project root. The launcher shows a menu to choose Portuguese or
+  English and runs the most suitable variant automatically.
 
-- If you have Windows 10, use PowerShell/ENG/FindByName.ps1
+- If you have Windows 11, use ENG/PowerShell/FindByName.ps1
 
-- If you have Windows 8 or 8.1, use PowerShell/ENG/FindByName.ps1
+- If you have Windows 10, use ENG/PowerShell/FindByName.ps1
+
+- If you have Windows 8 or 8.1, use ENG/PowerShell/FindByName.ps1
 
 - If you have Windows 7 (with SP1 or newer), use
-  PowerShell/ENG/FindByName.ps1
+  ENG/PowerShell/FindByName.ps1
 
 - If you have Windows Vista, you can try PowerShell if it is
-  installed. As an alternative, use Batch/ENG/FindByName.bat
+  installed. As an alternative, use ENG/Batch/FindByName.bat
 
-- If you have Windows XP, use Batch/ENG/FindByName.bat.
+- If you have Windows XP, use ENG/Batch/FindByName.bat.
   Do not use the PowerShell version, Windows XP ships with a
   very old PowerShell version that does not guarantee
   everything works.
 
 - If you have Windows Server 2003 or 2008, use
-  Batch/ENG/FindByName.bat
+  ENG/Batch/FindByName.bat
 
 - If you have Windows 2000 or older, you can try the Batch
   version, but it has not been tested. Some features such as
@@ -67,16 +71,17 @@ The project contains two versions of the tool, each with two
 languages. The folder structure is as follows:
 
 FindByName/
-|-- PowerShell/
-|   |-- ENG/
-|   |   |-- FindByName.ps1      (PowerShell version, English language)
-|   |-- PT/
-|       |-- FindByName.ps1      (PowerShell version, Portuguese language)
-|-- Batch/
-|   |-- ENG/
-|   |   |-- FindByName.bat      (Batch version, English language)
-|   |-- PT/
+|-- FindByName.bat              (Root launcher: Portuguese/English menu)
+|-- PT/
+|   |-- PowerShell/
+|   |   |-- FindByName.ps1      (PowerShell version, Portuguese language)
+|   |-- Batch/
 |       |-- FindByName.bat      (Batch version, Portuguese language)
+|-- ENG/
+|   |-- PowerShell/
+|   |   |-- FindByName.ps1      (PowerShell version, English language)
+|   |-- Batch/
+|       |-- FindByName.bat      (Batch version, English language)
 |-- README.md                   (Full documentation in PT and ENG)
 |-- DESIGN.md                   (Detailed technical documentation)
 |-- LICENSE
@@ -122,6 +127,20 @@ HOW TO USE
 ==========
 
 
+Quick start (recommended)
+-------------------------
+
+The simplest way to use the tool is to double-click the
+FindByName.bat file at the project root:
+
+1. A menu appears with [1] Portugues, [2] English and [0] Sair
+   (Exit).
+2. Pick 1 for Portuguese or 2 for English.
+3. The launcher automatically runs the PowerShell variant
+   (bypassing the execution policy) or, if PowerShell is not
+   available, the Batch variant.
+
+
 PowerShell (.ps1)
 -----------------
 
@@ -129,7 +148,7 @@ PowerShell (.ps1)
 
 2. Navigate to the folder where the script is located.
    Example for the ENG version:
-     cd C:\path\to\FindByName\PowerShell\ENG
+     cd C:\path\to\FindByName\ENG\PowerShell
 
 3. Run the script:
      .\FindByName.ps1
@@ -191,6 +210,12 @@ WHAT THE TOOL DOES
     \Program Files\
     \Program Files (x86)\
     \ProgramData\
+- The search term is treated as literal text: characters such as
+  * ? [ ] are searched as normal characters and do not act as
+  wildcards, avoiding unexpected results
+- Before creating shortcuts, if more than 200 items are found, it
+  warns and asks for confirmation (Y/N) before continuing. This
+  avoids creating thousands of shortcuts by accident
 - Shows the results found on screen
 - Creates a folder on the Desktop named
   Search_Results_YYYYMMDD_HHMMSS       (ENG version)
@@ -219,10 +244,12 @@ For the Batch variant
 - Any Windows version with Command Prompt (includes Windows XP)
 - Windows Script Host enabled (comes by default on all Windows
   versions). Needed for shortcut creation.
-- The wmic command is used to generate date and time. On very
-  minimal installations of Windows XP Home this command may not
-  exist. If that is the case, the results folder will be without
-  the timestamp, but the rest of the script works normally.
+- The date and time are obtained first through PowerShell
+  (Get-Date). If PowerShell is not available, the script tries the
+  wmic command as a fallback. On very minimal installations of
+  Windows XP Home neither may exist; if that is the case, the
+  results folder will be without the timestamp, but the rest of
+  the script works normally.
 
 
 USAGE EXAMPLE (ENG VERSION)

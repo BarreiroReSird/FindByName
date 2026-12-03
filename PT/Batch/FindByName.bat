@@ -33,8 +33,12 @@ echo Pode demorar alguns minutos...
 echo.
 
 set "timestamp="
-for /f "tokens=2 delims==" %%a in ('wmic os get localdatetime /value 2^>nul') do set "dt=%%a"
-if not "%dt%"=="" set "timestamp=%dt:~0,4%%dt:~4,2%%dt:~6,2%_%dt:~8,2%%dt:~10,2%%dt:~12,2%"
+for /f "delims=" %%a in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd_HHmmss" 2^>nul') do set "timestamp=%%a"
+if "!timestamp!"=="" (
+    set "dt="
+    for /f "tokens=2 delims==" %%b in ('wmic os get localdatetime /value 2^>nul') do set "dt=%%b"
+    if not "!dt!"=="" set "timestamp=!dt:~0,4!!dt:~4,2!!dt:~6,2!_!dt:~8,2!!dt:~10,2!!dt:~12,2!"
+)
 
 set "resultsFile=%temp%\fbn_results_%timestamp%.txt"
 set "count=0"
@@ -44,6 +48,18 @@ if exist "%resultsFile%" del "%resultsFile%"
 for %%d in (A B C D E F G H I J K L M N O P Q R S T U V W X Y Z) do call :checkdrive %%d
 
 for /f "usebackq" %%a in (`type "%resultsFile%" 2^>nul ^| find /c /v ""`) do set "count=%%a"
+
+if %count% gtr 200 (
+    echo.
+    echo ATENCAO: foram encontrados %count% itens ^(mais de 200^).
+    echo Criar tantos atalhos pode demorar e encher o Ambiente de Trabalho.
+    set "confirm="
+    set /p "confirm=Continuar? (S/N): "
+    if /i not "!confirm!"=="S" (
+        echo Nenhum atalho foi criado ^(operacao cancelada pelo utilizador^).
+        goto :afterMain
+    )
+)
 
 echo.
 if %count% gtr 0 (
@@ -95,6 +111,7 @@ if %count% gtr 0 (
     echo - O item pode estar numa pasta de sistema protegida
 )
 
+:afterMain
 del "%resultsFile%" 2>nul
 
 echo.
@@ -112,8 +129,8 @@ if errorlevel 1 (
     goto :eof
 )
 echo Pesquisa em %drv%:\ em curso...
-dir "%drv%:\*%searchTerm%*" /s /b /a-d 2>nul | findstr /v /i /c:"\Windows\Program" /c:"\Program Files\" /c:"\ProgramData\" >> "%resultsFile%" 2>nul
-dir "%drv%:\*%searchTerm%*" /s /b /ad 2>nul | findstr /v /i /c:"\Windows\" /c:"\Program Files\" /c:"\ProgramData\" >> "%resultsFile%" 2>nul
+dir "%drv%:\*%searchTerm%*" /s /b /a-d 2>nul | findstr /v /i /c:"\Windows\\" /c:"\Program Files\\" /c:"\Program Files (x86)\\" /c:"\ProgramData\\" >> "%resultsFile%" 2>nul
+dir "%drv%:\*%searchTerm%*" /s /b /ad 2>nul | findstr /v /i /c:"\Windows\\" /c:"\Program Files\\" /c:"\Program Files (x86)\\" /c:"\ProgramData\\" >> "%resultsFile%" 2>nul
 endlocal
 goto :eof
 

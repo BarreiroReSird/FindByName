@@ -24,24 +24,28 @@ direito e escolhendo "Executar como administrador".
 QUAL FICHEIRO USAR CONFORME O SISTEMA OPERATIVO
 ================================================
 
-- Se tiveres Windows 11, usa PowerShell/PT/FindByName.ps1
+- Recomendado para todos: fazer duplo clique em FindByName.bat na
+  raiz do projeto. O lancador mostra um menu para escolher Portugues
+  ou Ingles e executa automaticamente a variante mais adequada.
 
-- Se tiveres Windows 10, usa PowerShell/PT/FindByName.ps1
+- Se tiveres Windows 11, usa PT/PowerShell/FindByName.ps1
 
-- Se tiveres Windows 8 ou 8.1, usa PowerShell/PT/FindByName.ps1
+- Se tiveres Windows 10, usa PT/PowerShell/FindByName.ps1
+
+- Se tiveres Windows 8 ou 8.1, usa PT/PowerShell/FindByName.ps1
 
 - Se tiveres Windows 7 (com SP1 ou superior), usa
-  PowerShell/PT/FindByName.ps1
+  PT/PowerShell/FindByName.ps1
 
 - Se tiveres Windows Vista, podes tentar o PowerShell se o tiveres
-  instalado. Em alternativa, usa Batch/PT/FindByName.bat
+  instalado. Em alternativa, usa PT/Batch/FindByName.bat
 
-- Se tiveres Windows XP, usa Batch/PT/FindByName.bat.
+- Se tiveres Windows XP, usa PT/Batch/FindByName.bat.
   Nao uses a versao PowerShell, o Windows XP tem uma versao
   muito antiga do PowerShell que nao garante que tudo funciona.
 
 - Se tiveres Windows Server 2003 ou 2008, usa
-  Batch/PT/FindByName.bat
+  PT/Batch/FindByName.bat
 
 - Se tiveres Windows 2000 ou mais antigo, podes tentar a versao
   Batch, mas nao foi testada. Algumas funcionalidades como a
@@ -66,19 +70,20 @@ O projeto contem duas versoes da ferramenta, cada uma com dois idiomas.
 A estrutura de pastas e a seguinte:
 
 FindByName/
-|-- PowerShell/
-|   |-- ENG/
-|   |   |-- FindByName.ps1      (Versao PowerShell, idioma Ingles)
-|   |-- PT/
-|       |-- FindByName.ps1      (Versao PowerShell, idioma Portugues)
-|-- Batch/
-|   |-- ENG/
-|   |   |-- FindByName.bat      (Versao Batch, idioma Ingles)
-|   |-- PT/
+|-- FindByName.bat              (Lancador raiz: menu Portugues/Ingles)
+|-- PT/
+|   |-- PowerShell/
+|   |   |-- FindByName.ps1      (Versao PowerShell, idioma Portugues)
+|   |-- Batch/
 |       |-- FindByName.bat      (Versao Batch, idioma Portugues)
+|-- ENG/
+|   |-- PowerShell/
+|   |   |-- FindByName.ps1      (Versao PowerShell, idioma Ingles)
+|   |-- Batch/
+|       |-- FindByName.bat      (Versao Batch, idioma Ingles)
 |-- README.md                   (Documentacao completa em PT e ENG)
 |-- DESIGN.md                   (Documentacao tecnica detalhada)
-|-- LICENCSE
+|-- LICENSE
 |-- LEIAME.txt                  (Este ficheiro, em Portugues)
 |-- README.txt                  (Ficheiro equivalente em Ingles)
 
@@ -121,6 +126,19 @@ COMO UTILIZAR
 =============
 
 
+Inicio rapido (recomendado)
+---------------------------
+
+A forma mais simples de usar a ferramenta e fazer duplo clique no
+ficheiro FindByName.bat que esta na raiz do projeto:
+
+1. Aparece um menu com [1] Portugues, [2] English e [0] Sair.
+2. Escolher 1 para Portugues ou 2 para Ingles.
+3. O lancador executa automaticamente a variante PowerShell
+   (contornando a politica de execucao) ou, se o PowerShell nao
+   estiver disponivel, a variante Batch.
+
+
 PowerShell (.ps1)
 -----------------
 
@@ -128,7 +146,7 @@ PowerShell (.ps1)
 
 2. Navegar ate a pasta onde se encontra o script.
    Exemplo para a versao PT:
-     cd C:\caminho\para\FindByName\PowerShell\PT
+     cd C:\caminho\para\FindByName\PT\PowerShell
 
 3. Executar o script:
      .\FindByName.ps1
@@ -191,6 +209,12 @@ O QUE A FERRAMENTA FAZ
     \Program Files\
     \Program Files (x86)\
     \ProgramData\
+- O termo de pesquisa e tratado como texto literal: caracteres como
+  * ? [ ] sao procurados como carateres normais e nao funcionam como
+  coringas, evitando resultados inesperados
+- Antes de criar os atalhos, se forem encontrados mais de 200 itens,
+  avisa e pede confirmacao (S/N) antes de continuar. Isto evita criar
+  milhares de atalhos sem querer
 - Mostra os resultados encontrados no ecra
 - Cria uma pasta no Ambiente de Trabalho com o nome
   Resultados_Pesquisa_AAAAMMDD_HHMMSS  (na versao PT)
@@ -219,10 +243,12 @@ Para a variante Batch
 - Qualquer versao do Windows com Prompt de Comando (inclui Windows XP)
 - Windows Script Host ativado (vem por defeito em todas as versoes
   do Windows). Necessario para a criacao de atalhos.
-- O comando wmic e usado para gerar a data e hora. Em instalacoes
-  muito minimas do Windows XP Home este comando pode nao existir.
-  Se for esse o caso, a pasta de resultados fica sem o carimbo de
-  data e hora, mas o resto do script funciona normalmente.
+- A data e a hora sao obtidas primeiro pelo PowerShell (Get-Date).
+  Se o PowerShell nao estiver disponivel, o script tenta o comando
+  wmic como alternativa. Em instalacoes muito minimas do Windows XP
+  Home nenhum destes pode existir; se for esse o caso, a pasta de
+  resultados fica sem o carimbo de data e hora, mas o resto do
+  script funciona normalmente.
 
 
 EXEMPLO DE UTILIZACAO (VERSAO PT)

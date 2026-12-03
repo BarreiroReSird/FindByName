@@ -30,6 +30,9 @@ Write-Host "Pode demorar alguns minutos..." -ForegroundColor Yellow
 # Inicializar vetor de resultados
 $allResults = @()
 
+# Escapar caracteres especiais do termo (ex.: * ? [ ]) para serem tratados como texto literal
+$namePattern = "*$([System.Management.Automation.WildcardPattern]::Escape($searchTerm))*"
+
 # Obter todas as unidades disponiveis
 $drives = Get-PSDrive -PSProvider FileSystem
 
@@ -40,9 +43,7 @@ foreach ($drive in $drives) {
     try {
         # Pesquisa de pastas e ficheiros (exclui pastas de sistema com baixa prioridade)
         $items = Get-ChildItem -Path $drivePath -Recurse -ErrorAction SilentlyContinue | 
-                Where-Object { 
-                    $_.Name -like "*$searchTerm*" -or $_.Name -like "*$($searchTerm.ToLower())*" -or $_.Name -like "*$($searchTerm.ToUpper())*"
-                } |
+                Where-Object { $_.Name -like $namePattern } |
                 Where-Object { 
                     # Ignora pastas de sistema do Windows (baixa prioridade)
                     $_.FullName -notlike "*\Windows\*" -and 
@@ -70,9 +71,22 @@ if ($allResults.Count -gt 0) {
         Write-Host ""
     }
     
+    # Travao de seguranca: se houver demasiados resultados, pedir confirmacao antes de criar atalhos
+    $maxResults = 200
+    if ($allResults.Count -gt $maxResults) {
+        Write-Host "`nAtencao: foram encontrados $($allResults.Count) itens (mais de $maxResults)." -ForegroundColor Yellow
+        Write-Host "Criar tantos atalhos pode demorar e encher o Ambiente de Trabalho." -ForegroundColor Yellow
+        $confirm = Read-Host "Continuar? (S/N)"
+        if ($confirm -ne "S" -and $confirm -ne "s") {
+            Write-Host "Operacao cancelada pelo utilizador. Nenhum atalho foi criado." -ForegroundColor Red
+            Write-Host "`nPesquisa concluida!" -ForegroundColor Green
+            exit
+        }
+    }
+    
     # Criar pasta de atalhos no Ambiente de Trabalho
     $timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
-    $shortcutsFolder = "$env:USERPROFILE\Ambiente de trabalho\Resultados_Pesquisa_$timestamp"
+    $shortcutsFolder = "$([Environment]::GetFolderPath('Desktop'))\Resultados_Pesquisa_$timestamp"
     
     try {
         New-Item -Path $shortcutsFolder -ItemType Directory -Force | Out-Null

@@ -11,6 +11,7 @@ Nota importante sobre permissoes de administrador: todas as 4 variantes da ferra
 
 ## Qual ficheiro usar conforme o sistema operativo
 
+- Recomendado para todos: fazer duplo clique em `FindByName.bat` na raiz do projeto. O lancador mostra um menu para escolher Portugues ou Ingles e executa automaticamente a variante mais adequada ao sistema.
 - Se tiveres Windows 11, usa PT/PowerShell/FindByName.ps1
 - Se tiveres Windows 10, usa PT/PowerShell/FindByName.ps1
 - Se tiveres Windows 8 ou 8.1, usa PT/PowerShell/FindByName.ps1
@@ -33,6 +34,7 @@ O projeto contem duas versoes da ferramenta, cada uma com dois idiomas. A estrut
 
 ```
 FindByName/
+├── FindByName.bat              (Lancador raiz: menu Portugues/Ingles)
 ├── ENG/
 │   ├── Batch/
 │   │   └── FindByName.bat      (Versao Batch, idioma Ingles)
@@ -54,6 +56,7 @@ Existem duas variantes tecnicas da mesma ferramenta, para se adaptarem a diferen
 Indicada para Windows 7, Windows 8, Windows 10 e Windows 11. E a versao mais completa.
 
 Pontos especificos desta variante:
+
 - Mostra a data de criacao e a data de modificacao de cada item encontrado
 - Tem saida a cores para melhor leitura
 - Cria atalhos diretamente atraves do PowerShell sem ficheiros temporarios adicionais
@@ -63,12 +66,21 @@ Pontos especificos desta variante:
 Indicada para sistemas mais antigos onde o PowerShell nao esta disponivel ou nao esta atualizado, como o Windows XP.
 
 Pontos especificos desta variante:
+
 - Utiliza apenas ferramentas nativas do DOS: `dir`, `findstr`, `find`
 - Cria atalhos atraves de um ficheiro VBS temporario (porque o batch puro nao cria ficheiros .lnk)
 - Nao mostra as datas de criacao e modificacao (o comando `dir /b` em modo simples nao as devolve de forma pratica)
 - No final a janela fica pausada para o utilizador ler os resultados
 
 ## Como Utilizar
+
+### Inicio rapido (recomendado)
+
+A forma mais simples de usar a ferramenta e fazer duplo clique no ficheiro `FindByName.bat` que esta na raiz do projeto:
+
+1. Aparece um menu com `[1] Portugues`, `[2] English` e `[0] Sair`.
+2. Escolher `1` para Portugues ou `2` para Ingles.
+3. O lancador executa automaticamente a variante PowerShell (contornando a politica de execucao) ou, se o PowerShell nao estiver disponivel, a variante Batch.
 
 ### PowerShell
 
@@ -116,6 +128,8 @@ Pontos especificos desta variante:
   - `\Program Files\`
   - `\Program Files (x86)\`
   - `\ProgramData\`
+- O termo de pesquisa e tratado como texto literal: caracteres como `*`, `?`, `[` e `]` sao procurados como carateres normais e nao funcionam como coringas, evitando resultados inesperados
+- Antes de criar os atalhos, se forem encontrados mais de 200 itens, avisa e pede confirmacao (S/N) antes de continuar. Isto evita criar milhares de atalhos sem querer
 - Mostra os resultados encontrados no ecra
 - Cria uma pasta no Ambiente de Trabalho com o nome `Resultados_Pesquisa_AAAAMMDD_HHMMSS` (na versao PT) ou `Search_Results_AAAAMMDD_HHMMSS` (na versao ENG)
 - Dentro dessa pasta, cria um atalho (.lnk) para cada item encontrado
@@ -125,13 +139,15 @@ Pontos especificos desta variante:
 ## Requisitos
 
 ### Para a variante PowerShell
+
 - Windows com PowerShell instalado (Windows 7 SP1 ou superior ja traz por defeito)
 - Permissoes de administrador recomendadas para aceder a todas as pastas sem restricoes
 
 ### Para a variante Batch
+
 - Qualquer versao do Windows com Prompt de Comando (inclui Windows XP)
 - Windows Script Host ativado (vem por defeito em todas as versoes do Windows). Necessario para a criacao de atalhos.
-- O comando `wmic` e usado para gerar a data e hora. Em instalacoes muito minimas do Windows XP Home este comando pode nao existir. Se for esse o caso, a pasta de resultados fica sem o carimbo de data e hora, mas o resto do script funciona normalmente.
+- A data e a hora sao obtidas primeiro pelo PowerShell (`Get-Date`). Se o PowerShell nao estiver disponivel, o script tenta o comando `wmic` como alternativa. Em instalacoes muito minimas do Windows XP Home nenhum destes pode existir; se for esse o caso, a pasta de resultados fica sem o carimbo de data e hora, mas o resto do script funciona normalmente.
 
 ## Exemplo de Utilizacao (versao PT)
 
@@ -185,6 +201,7 @@ Abrir pasta de atalhos? (S/N): _
 
 ## Notas Importantes
 
+- Seguranca e antivirus: a ferramenta pede privilegios de administrador apenas para conseguir ler todas as pastas e criar os atalhos. A variante Batch gera um pequeno ficheiro VBS temporario em `%temp%` para criar os atalhos `.lnk` (e a unica forma de o fazer em batch puro). Este comportamento e legitimo, mas por ser semelhante ao de alguns programas maliciosos pode fazer o Windows Defender ou o SmartScreen mostrar um aviso. Se isso acontecer, confirma apenas que obtiveste o projeto a partir do perfil GitHub @BarreiroReSird.
 - Permissoes: algumas pastas do sistema estao protegidas e nao podem ser lidas sem permissoes de administrador. O script ignora essas pastas em vez de parar com erro. Se precisar de pesquisar tudo, execute o script como administrador.
 - Unidades de rede e USB: o script percorre todas as letras de unidade disponiveis, incluindo unidades de rede mapeadas e pen drives USB que estejam ligadas no momento.
 - Pastas do sistema excluidas: a pesquisa nao entra em `\Windows\`, `\Program Files\` e semelhantes. Isto por duas razoes: primeiro acelera muito a pesquisa, segundo os resultados dessas pastas raramente sao uteis para o utilizador comum. Se de facto precisar de pesquisar dentro dessas pastas, tera que editar o script e remover as linhas que fazem a exclusao.
@@ -201,6 +218,7 @@ Para uma explicacao detalhada de cada comando, funcao e decisao de desenho, cons
 
 ## Which file to use depending on your operating system
 
+- Recommended for everyone: double-click `FindByName.bat` at the project root. The launcher shows a menu to choose Portuguese or English and runs the most suitable variant automatically.
 - If you have Windows 11, use ENG/PowerShell/FindByName.ps1
 - If you have Windows 10, use ENG/PowerShell/FindByName.ps1
 - If you have Windows 8 or 8.1, use ENG/PowerShell/FindByName.ps1
@@ -219,6 +237,7 @@ The project contains two versions of the tool, each with two languages. The fold
 
 ```
 FindByName/
+├── FindByName.bat              (Root launcher: Portuguese/English menu)
 ├── ENG/
 │   ├── Batch/
 │   │   └── FindByName.bat      (Batch version, English language)
@@ -240,6 +259,7 @@ There are two technical variants of the same tool, to match different Windows sy
 Recommended for Windows 7, Windows 8, Windows 10 and Windows 11. It is the most complete version.
 
 Specific points of this variant:
+
 - Shows creation date and modification date of each found item
 - Has coloured output for better reading
 - Creates shortcuts directly through PowerShell without extra temporary files
@@ -249,12 +269,21 @@ Specific points of this variant:
 Recommended for older systems where PowerShell is not available or not updated, such as Windows XP.
 
 Specific points of this variant:
+
 - Uses only native DOS tools: `dir`, `findstr`, `find`
 - Creates shortcuts through a temporary VBS file (pure batch cannot create .lnk files)
 - Does not show creation and modification dates (the `dir /b` command in simple mode does not return them in a practical way)
 - At the end the window stays paused so the user can read the results
 
 ## How to Use
+
+### Quick start (recommended)
+
+The simplest way to use the tool is to double-click the `FindByName.bat` file at the project root:
+
+1. A menu appears with `[1] Portugues`, `[2] English` and `[0] Sair` (Exit).
+2. Pick `1` for Portuguese or `2` for English.
+3. The launcher automatically runs the PowerShell variant (bypassing the execution policy) or, if PowerShell is not available, the Batch variant.
 
 ### PowerShell
 
@@ -302,6 +331,8 @@ Specific points of this variant:
   - `\Program Files\`
   - `\Program Files (x86)\`
   - `\ProgramData\`
+- The search term is treated as literal text: characters such as `*`, `?`, `[` and `]` are searched as normal characters and do not act as wildcards, avoiding unexpected results
+- Before creating shortcuts, if more than 200 items are found, it warns and asks for confirmation (Y/N) before continuing. This avoids creating thousands of shortcuts by accident
 - Shows the results found on screen
 - Creates a folder on the Desktop named `Search_Results_YYYYMMDD_HHMMSS` (ENG version) or `Resultados_Pesquisa_AAAAMMDD_HHMMSS` (PT version)
 - Inside that folder, creates a shortcut (.lnk) for each found item
@@ -311,13 +342,15 @@ Specific points of this variant:
 ## Requirements
 
 ### For the PowerShell variant
+
 - Windows with PowerShell installed (Windows 7 SP1 or newer includes it by default)
 - Administrator rights recommended to access all folders without restrictions
 
 ### For the Batch variant
+
 - Any Windows version with Command Prompt (includes Windows XP)
 - Windows Script Host enabled (comes by default on all Windows versions). Needed for shortcut creation.
-- The `wmic` command is used to generate date and time. On very minimal installations of Windows XP Home this command may not exist. If that is the case, the results folder will be without the timestamp, but the rest of the script works normally.
+- The date and time are obtained first through PowerShell (`Get-Date`). If PowerShell is not available, the script tries the `wmic` command as a fallback. On very minimal installations of Windows XP Home neither may exist; if that is the case, the results folder will be without the timestamp, but the rest of the script works normally.
 
 ## Usage Example (ENG version)
 
@@ -371,6 +404,7 @@ Open shortcuts folder? (Y/N): _
 
 ## Important Notes
 
+- Security and antivirus: the tool asks for administrator privileges only to be able to read all folders and create the shortcuts. The Batch variant generates a small temporary VBS file in `%temp%` to create the `.lnk` shortcuts (the only way to do it in plain batch). This behaviour is legitimate, but because it resembles that of some malware, Windows Defender or SmartScreen may show a warning. If that happens, just confirm you obtained the project from the GitHub profile @BarreiroReSird.
 - Permissions: some system folders are protected and cannot be read without administrator rights. The script skips those folders instead of stopping with an error. If you need to search everything, run the script as administrator.
 - Network drives and USB: the script goes through all available drive letters, including mapped network drives and USB pen drives connected at the time.
 - Excluded system folders: the search does not enter `\Windows\`, `\Program Files\` and similar. There are two reasons for this: first it makes the search much faster, second results from those folders are rarely useful for a regular user. If you really need to search inside those folders, you have to edit the script and remove the lines that do the exclusion.

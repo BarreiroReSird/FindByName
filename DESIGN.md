@@ -15,7 +15,7 @@ information can be verified at the GitHub profile @BarreiroReSird.
 
 ---
 
-## Section 1: Banner Display (Lines 4-11)
+## Section 1: Banner Display (Lines 10-17)
 
 ```powershell
 Write-Host ""
@@ -38,7 +38,7 @@ Write-Host ""
 
 ---
 
-## Section 2: User Input Loop (Lines 14-19)
+## Section 2: User Input Loop (Lines 20-25)
 
 ```powershell
 do {
@@ -54,6 +54,7 @@ do {
 **Why `do-while` instead of `while`:** The loop body must execute at least once to prompt the user. A `while` loop would require initializing `$searchTerm` before the loop, which would either show no prompt on first iteration or require duplicated code.
 
 **Why `[string]::IsNullOrWhiteSpace()`:** This .NET static method catches three invalid states in one call:
+
 - `$null` — user pressed Enter without typing
 - Empty string `""` — user typed nothing
 - Whitespace only `"   "` — user typed only spaces
@@ -64,7 +65,7 @@ Using `$searchTerm -eq ""` alone would miss whitespace-only input, which would p
 
 ---
 
-## Section 3: Status Messages (Lines 21-22)
+## Section 3: Status Messages (Lines 27-28)
 
 ```powershell
 Write-Host "Searching for '$searchTerm' in all drives..." -ForegroundColor Yellow
@@ -79,7 +80,7 @@ Write-Host "This may take a few minutes..." -ForegroundColor Yellow
 
 ---
 
-## Section 4: Results Initialization (Line 25)
+## Section 4: Results Initialization (Line 31)
 
 ```powershell
 $allResults = @()
@@ -93,7 +94,22 @@ $allResults = @()
 
 ---
 
-## Section 5: Drive Enumeration (Lines 28-31)
+## Section 4b: Search Term Escaping (Lines 33-34)
+
+```powershell
+# Escape special characters in the term (e.g. * ? [ ]) so they are matched literally
+$namePattern = "*$([System.Management.Automation.WildcardPattern]::Escape($searchTerm))*"
+```
+
+**What it does:** Builds the wildcard pattern used later for name matching, escaping any wildcard characters in the user's term so they are treated as literal text.
+
+**Why this is necessary:** The `-like` operator treats `*`, `?`, `[` and `]` as wildcards. If the user typed `report?` or `file*`, those characters would act as wildcards and match far more items than intended (a lone `*` would match every file on the disk). `WildcardPattern::Escape()` prefixes each special character with a backtick so it is matched literally, while the surrounding `*...*` still performs the intended substring match.
+
+**Why build the pattern once:** The pattern depends only on the search term, which does not change during the loop. Computing it once outside the drive loop avoids repeating the escape work for every item examined.
+
+---
+
+## Section 5: Drive Enumeration (Lines 37-40)
 
 ```powershell
 $drives = Get-PSDrive -PSProvider FileSystem
@@ -112,17 +128,15 @@ foreach ($drive in $drives) {
 
 ---
 
-## Section 6: Recursive File Search (Lines 34-46)
+## Section 6: Recursive File Search (Lines 43-53)
 
 ```powershell
 try {
-    $items = Get-ChildItem -Path $drivePath -Recurse -ErrorAction SilentlyContinue | 
-            Where-Object { 
-                $_.Name -like "*$searchTerm*" -or $_.Name -like "*$($searchTerm.ToLower())*" -or $_.Name -like "*$($searchTerm.ToUpper())*"
-            } |
-            Where-Object { 
-                $_.FullName -notlike "*\Windows\*" -and 
-                $_.FullName -notlike "*\Program Files\*" -and 
+    $items = Get-ChildItem -Path $drivePath -Recurse -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -like $namePattern } |
+            Where-Object {
+                $_.FullName -notlike "*\Windows\*" -and
+                $_.FullName -notlike "*\Program Files\*" -and
                 $_.FullName -notlike "*\Program Files (x86)\*" -and
                 $_.FullName -notlike "*\ProgramData\*"
             }
@@ -139,14 +153,14 @@ try {
 ### 6.2: First `Where-Object` — Name Matching
 
 ```powershell
-$_.Name -like "*$searchTerm*" -or $_.Name -like "*$($searchTerm.ToLower())*" -or $_.Name -like "*$($searchTerm.ToUpper())*"
+$_.Name -like $namePattern
 ```
 
 **What it does:** Filters items whose name contains the search term as a substring.
 
-**Why `-like` with wildcards:** The `-like` operator supports wildcard patterns. Wrapping the term in `*...*` performs a substring match — it matches any item whose name contains the search term anywhere.
+**Why `-like` with wildcards:** The `-like` operator supports wildcard patterns. `$namePattern` was built in Section 4b as `*...*` around the escaped term, which performs a substring match — it matches any item whose name contains the search term anywhere.
 
-**Why three conditions (original, ToLower, ToUpper):** This is technically redundant. PowerShell's `-like` operator is already case-insensitive by default on Windows. The three conditions produce the same result as a single `-like "*$searchTerm*"` check. This was likely included as an explicit safety measure to ensure case-insensitive matching regardless of system locale or PowerShell version.
+**Why a single condition:** Earlier versions repeated the match three times (original, `.ToLower()` and `.ToUpper()`). That was redundant because PowerShell's `-like` operator is already case-insensitive by default on Windows. A single comparison against the pre-built, escaped pattern gives the same result with less work and avoids the wildcard-matching bug described in Section 4b.
 
 **Why `$_.Name` instead of `$_.FullName`:** Matching against `.Name` (just the filename/foldername) rather than `.FullName` (full path) is more intuitive for users. A search for "documents" should match a folder named "documents" regardless of where it is located.
 
@@ -155,8 +169,8 @@ $_.Name -like "*$searchTerm*" -or $_.Name -like "*$($searchTerm.ToLower())*" -or
 ### 6.3: Second `Where-Object` — System Folder Exclusion
 
 ```powershell
-$_.FullName -notlike "*\Windows\*" -and 
-$_.FullName -notlike "*\Program Files\*" -and 
+$_.FullName -notlike "*\Windows\*" -and
+$_.FullName -notlike "*\Program Files\*" -and
 $_.FullName -notlike "*\Program Files (x86)\*" -and
 $_.FullName -notlike "*\ProgramData\*"
 ```
@@ -164,6 +178,7 @@ $_.FullName -notlike "*\ProgramData\*"
 **What it does:** Excludes results from Windows system directories.
 
 **Why these four folders:**
+
 - `\Windows\` — Contains the operating system itself. Thousands of files with system names that users rarely need to access directly.
 - `\Program Files\` — Installed 64-bit applications. Typically not user-managed files.
 - `\Program Files (x86)\` — Installed 32-bit applications. Same reasoning.
@@ -173,9 +188,11 @@ $_.FullName -notlike "*\ProgramData\*"
 
 **Why not use `-Path` exclusions:** `Get-ChildItem` does not support excluding specific paths natively. The filtering must be done post-enumeration via `Where-Object`.
 
+**Batch equivalent:** The Batch variant applies the same exclusion with `findstr /v /c:"..."`. Each excluded path must end with a **double** backslash in the `findstr` argument (for example `/c:"\Windows\\"`). A single trailing backslash before the closing quote is read by `cmd.exe` as an escaped quote (`\"`), which merges the arguments and breaks the filter (`FINDSTR: Cannot open Files"`). The double backslash makes `findstr` see a literal trailing backslash and keeps the exclusion working.
+
 ---
 
-## Section 7: Error Handling for Drive Access (Lines 50-52)
+## Section 7: Error Handling for Drive Access (Lines 57-59)
 
 ```powershell
 catch {
@@ -191,13 +208,13 @@ catch {
 
 ---
 
-## Section 8: Results Display (Lines 55-65)
+## Section 8: Results Display (Lines 62-72)
 
 ```powershell
 if ($allResults.Count -gt 0) {
     Write-Host "`n=== SEARCH RESULTS ===" -ForegroundColor Green
     Write-Host "Found $($allResults.Count) items matching '$searchTerm':`n" -ForegroundColor Cyan
-    
+
     foreach ($item in $allResults) {
         $type = if ($item.PSIsContainer) { "Folder" } else { "File" }
         Write-Host "$type : $($item.FullName)" -ForegroundColor White
@@ -227,11 +244,40 @@ if ($allResults.Count -gt 0) {
 
 ---
 
-## Section 9: Shortcuts Folder Creation (Lines 67-72)
+## Section 8b: Result Safety Cap (Lines 74-85)
+
+```powershell
+# Safety cap: if there are too many results, ask for confirmation before creating shortcuts
+$maxResults = 200
+if ($allResults.Count -gt $maxResults) {
+    Write-Host "`nWarning: $($allResults.Count) items were found (more than $maxResults)." -ForegroundColor Yellow
+    Write-Host "Creating that many shortcuts may take a while and clutter the Desktop." -ForegroundColor Yellow
+    $confirm = Read-Host "Continue? (Y/N)"
+    if ($confirm -ne "Y" -and $confirm -ne "y") {
+        Write-Host "Operation cancelled by the user. No shortcuts were created." -ForegroundColor Red
+        Write-Host "`nSearch completed!" -ForegroundColor Green
+        exit
+    }
+}
+```
+
+**What it does:** Stops before creating shortcuts when more than 200 results were found, and asks the user to confirm.
+
+**Why a cap is needed:** Without it, a broad term (or a wildcard-heavy one) could match thousands of items and flood the Desktop with thousands of `.lnk` files, which is slow and unhelpful.
+
+**Why 200:** It is high enough to cover realistic searches but low enough to catch runaway result sets before they become a problem. The value is held in `$maxResults` so it is easy to tune.
+
+**Why `exit`:** If the user declines, the script ends cleanly without creating any shortcuts, after printing a completion message consistent with the normal exit path.
+
+**Why this differs from the Batch version:** The Batch equivalent uses a `:afterMain` label and `goto` instead of `exit`, because the batch script still needs to delete its temporary results file before finishing.
+
+---
+
+## Section 9: Shortcuts Folder Creation (Lines 88-92)
 
 ```powershell
 $timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
-$shortcutsFolder = "$env:USERPROFILE\Desktop\Search_Results_$timestamp"
+$shortcutsFolder = "$([Environment]::GetFolderPath('Desktop'))\Search_Results_$timestamp"
 
 try {
     New-Item -Path $shortcutsFolder -ItemType Directory -Force | Out-Null
@@ -243,11 +289,11 @@ try {
 
 **Why `yyyyMMdd_HHmmss`:** This format is sortable (date first, then time), human-readable, and produces no special characters that could be invalid in folder names. Underscore separates date from time for readability.
 
-### 9.2: `$env:USERPROFILE\Desktop`
+### 9.2: `[Environment]::GetFolderPath('Desktop')`
 
 **What it does:** Resolves the current user's Desktop path.
 
-**Why `$env:USERPROFILE`:** This environment variable points to the user's profile directory (e.g., `C:\Users\Carlos`). Appending `\Desktop` targets the Desktop folder. This is more reliable than hardcoding `C:\Users\...\Desktop` because it works regardless of the username.
+**Why `[Environment]::GetFolderPath('Desktop')`:** This .NET call asks Windows for the actual Desktop folder location instead of assuming it. Appending `\Desktop` to `$env:USERPROFILE` only works on an English installation; on a Portuguese system the folder is named `Ambiente de Trabalho`, so a hardcoded `\Desktop` would point to a path that does not exist. `GetFolderPath` returns the correct, localized path on any system and language.
 
 **Why place shortcuts on Desktop:** The Desktop is the most visible and accessible location for temporary output. Users can immediately see and interact with the results without navigating to a specific folder.
 
@@ -261,7 +307,7 @@ try {
 
 ---
 
-## Section 10: COM Object for Shortcuts (Line 77)
+## Section 10: COM Object for Shortcuts (Line 97)
 
 ```powershell
 $shell = New-Object -ComObject WScript.Shell
@@ -275,14 +321,14 @@ $shell = New-Object -ComObject WScript.Shell
 
 ---
 
-## Section 11: Shortcut Name Generation (Lines 81-86)
+## Section 11: Shortcut Name Generation (Lines 101-106)
 
 ```powershell
 $originalName = $item.Name
-$shortcutName = if ($originalName.Length -gt 50) { 
-    $originalName.Substring(0, 47) + "..." 
-} else { 
-    $originalName 
+$shortcutName = if ($originalName.Length -gt 50) {
+    $originalName.Substring(0, 47) + "..."
+} else {
+    $originalName
 }
 ```
 
@@ -294,7 +340,7 @@ $shortcutName = if ($originalName.Length -gt 50) {
 
 ---
 
-## Section 12: Shortcut Deduplication (Lines 88-94)
+## Section 12: Shortcut Deduplication (Lines 109-114)
 
 ```powershell
 $shortcutPath = "$shortcutsFolder\$shortcutName.lnk"
@@ -315,7 +361,7 @@ while (Test-Path $shortcutPath) {
 
 ---
 
-## Section 13: Shortcut Creation (Lines 97-101)
+## Section 13: Shortcut Creation (Lines 117-121)
 
 ```powershell
 $shortcut = $shell.CreateShortcut($shortcutPath)
@@ -337,7 +383,7 @@ $shortcut.Save()
 
 ---
 
-## Section 14: Shortcut Progress Display (Line 103)
+## Section 14: Shortcut Progress Display (Line 123)
 
 ```powershell
 Write-Host "Created shortcut: $(Split-Path $shortcutPath -Leaf)" -ForegroundColor Gray
@@ -351,7 +397,7 @@ Write-Host "Created shortcut: $(Split-Path $shortcutPath -Leaf)" -ForegroundColo
 
 ---
 
-## Section 15: Completion Summary (Lines 106-109)
+## Section 15: Completion Summary (Lines 126-129)
 
 ```powershell
 Write-Host "`n=== COMPLETED ===" -ForegroundColor Green
@@ -368,7 +414,7 @@ Write-Host "You can now access all found items from the shortcuts folder." -Fore
 
 ---
 
-## Section 16: Optional Folder Open (Lines 112-115)
+## Section 16: Optional Folder Open (Lines 132-135)
 
 ```powershell
 $openFolder = Read-Host "`nOpen shortcuts folder? (Y/N)"
@@ -387,7 +433,7 @@ if ($openFolder -eq "Y" -or $openFolder -eq "y") {
 
 ---
 
-## Section 17: No Results Found (Lines 122-128)
+## Section 17: No Results Found (Lines 143-147)
 
 ```powershell
 } else {
@@ -402,6 +448,7 @@ if ($openFolder -eq "Y" -or $openFolder -eq "y") {
 **What it does:** Handles the case where no matches were found.
 
 **Why suggestions:** Users may not know why their search failed. Common reasons include:
+
 - Typo in the search term
 - The item is in a system folder that was excluded
 - The item doesn't exist on this machine
@@ -410,7 +457,7 @@ if ($openFolder -eq "Y" -or $openFolder -eq "y") {
 
 ---
 
-## Section 18: Final Message (Line 130)
+## Section 18: Final Message (Line 150)
 
 ```powershell
 Write-Host "`nSearch completed!" -ForegroundColor Green
@@ -424,18 +471,52 @@ Write-Host "`nSearch completed!" -ForegroundColor Green
 
 ---
 
+## Section 19: Root Launcher (`FindByName.bat`)
+
+```bat
+:menu
+cls
+echo   Escolha o idioma  /  Choose your language:
+echo     [1] Portugues
+echo     [2] English
+echo     [0] Sair / Exit
+set /p "lang=  Opcao / Option: "
+
+if "%lang%"=="1" goto runPT
+if "%lang%"=="2" goto runENG
+if "%lang%"=="0" goto bye
+goto menu
+```
+
+**What it does:** Presents a bilingual menu, then runs the matching language variant of the tool.
+
+**Why a launcher exists:** The project ships four script files (PT/ENG × PowerShell/Batch). A new user does not know which one to pick. The launcher gives a single, double-clickable entry point that works both for an English-speaking and a Portuguese-speaking audience, and hides the folder layout.
+
+**Why a menu instead of automatic language detection:** Language could be inferred from environment variables or the system locale, but those are not reliable on all Windows versions and can guess wrong. An explicit menu is unambiguous and needs no configuration.
+
+**Why `-ExecutionPolicy Bypass`:** The launcher runs the PowerShell variant as `powershell -NoProfile -ExecutionPolicy Bypass -File "..."`. This avoids the default execution-policy error that blocks unsigned local scripts, without changing any system-wide setting.
+
+**Why a Batch fallback:** If `where powershell` fails (PowerShell missing or removed), the launcher calls the matching `.bat` variant with `call`, so the tool still works on minimal or older systems.
+
+---
+
 ## Design Decisions Summary
 
-| Decision | Reasoning |
-|---|---|
-| PowerShell `.ps1` script | Native Windows automation language, no dependencies |
-| `do-while` input loop | Ensures prompt appears before validation |
-| `-like` operator over `-match` | Simpler, more predictable for substring matching |
-| `-ErrorAction SilentlyContinue` | Graceful handling of permission-denied errors |
-| System folder exclusion | Avoids noise from OS and installed application files |
-| COM object for shortcuts | Only native Windows method to create `.lnk` files |
-| Timestamped output folder | Prevents overwriting previous search results |
-| Shortcut name truncation | Stays within Windows MAX_PATH limit |
-| Deduplication counter | Handles multiple files with the same name |
-| Desktop output location | Most visible and accessible for temporary results |
-| Color-coded output | Visual hierarchy — Green=success, Red=error, Yellow=warning, Cyan=info, Gray=secondary |
+| Decision                          | Reasoning                                                                               |
+| --------------------------------- | --------------------------------------------------------------------------------------- |
+| PowerShell `.ps1` script          | Native Windows automation language, no dependencies                                     |
+| `do-while` input loop             | Ensures prompt appears before validation                                                |
+| `-like` operator over `-match`    | Simpler, more predictable for substring matching                                        |
+| `-ErrorAction SilentlyContinue`   | Graceful handling of permission-denied errors                                           |
+| System folder exclusion           | Avoids noise from OS and installed application files                                    |
+| COM object for shortcuts          | Only native Windows method to create `.lnk` files                                       |
+| Timestamped output folder         | Prevents overwriting previous search results                                            |
+| Shortcut name truncation          | Stays within Windows MAX_PATH limit                                                     |
+| Deduplication counter             | Handles multiple files with the same name                                               |
+| Desktop output location           | Most visible and accessible for temporary results                                       |
+| Color-coded output                | Visual hierarchy — Green=success, Red=error, Yellow=warning, Cyan=info, Gray=secondary  |
+| Escape wildcard chars             | Stops `*`, `?`, `[`, `]` in user input from acting as wildcards                         |
+| Localize Desktop path             | Uses `[Environment]::GetFolderPath('Desktop')` instead of a hardcoded folder name       |
+| 200-result safety cap             | Prevents flooding the Desktop with thousands of shortcuts                               |
+| Root bilingual launcher           | Single double-click entry point; no language guesswork needed                           |
+| Batch double backslash in findstr | A trailing `\` before a quote is an escaped quote in `cmd.exe`, which breaks the filter |
