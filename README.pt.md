@@ -7,7 +7,7 @@
 <p><strong>Encontre ficheiros desaparecidos e restos de programas desinstalados em todas as unidades do Windows.</strong></p>
 
 <p>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg" alt="Licença: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-blue.svg" alt="Licença: GPL-3.0"></a>
   <a href="#sistemas-suportados"><img src="https://img.shields.io/badge/plataforma-Windows%207%2B-0ea5e9.svg" alt="Plataforma: Windows 7+"></a>
   <a href="#sistemas-suportados"><img src="https://img.shields.io/badge/PowerShell-3.0%2B-5391FE.svg" alt="PowerShell 3.0+"></a>
   <a href="README.md"><img src="https://img.shields.io/badge/idiomas-PT%20%7C%20EN-22c55e.svg" alt="Idiomas: PT e EN"></a>
@@ -173,4 +173,4 @@ Contribuições são bem-vindas, em português ou inglês. Lê primeiro o [CONTR
 
 ## Licença
 
-Distribuído sob a [Licença MIT](LICENSE). © 2026 Carlos 'ReSird' Barreiro.
+Distribuído sob a [GNU General Public License v3.0](LICENSE). © 2026 Carlos 'ReSird' Barreiro.

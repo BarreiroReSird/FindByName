@@ -7,7 +7,7 @@
 <p><strong>Find lost files and leftover folders from uninstalled programs on every Windows drive.</strong></p>
 
 <p>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg" alt="License: GPL-3.0"></a>
   <a href="#supported-systems"><img src="https://img.shields.io/badge/platform-Windows%207%2B-0ea5e9.svg" alt="Platform: Windows 7+"></a>
   <a href="#supported-systems"><img src="https://img.shields.io/badge/PowerShell-3.0%2B-5391FE.svg" alt="PowerShell 3.0+"></a>
   <a href="README.pt.md"><img src="https://img.shields.io/badge/languages-PT%20%7C%20EN-22c55e.svg" alt="Languages: PT and EN"></a>
@@ -132,4 +132,4 @@ Contributions are welcome, in Portuguese or English. Please read [CONTRIBUTING.m
 
 ## License
 
-Released under the [MIT License](LICENSE). © 2026 Carlos 'ReSird' Barreiro.
+Released under the [GNU General Public License v3.0](LICENSE). © 2026 Carlos 'ReSird' Barreiro.
