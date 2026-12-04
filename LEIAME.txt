@@ -34,11 +34,11 @@ QUAL FICHEIRO USAR CONFORME O SISTEMA OPERATIVO
 
 - Se tiveres Windows 8 ou 8.1, usa PT/PowerShell/FindByName.ps1
 
-- Se tiveres Windows 7 (com SP1 ou superior), usa
-  PT/PowerShell/FindByName.ps1
+- Se tiveres Windows 7 (com SP1 e o WMF 3.0 ou superior), usa
+  PT/PowerShell/FindByName.ps1. Sem o WMF 3.0, usa
+  PT/Batch/FindByName.bat
 
-- Se tiveres Windows Vista, podes tentar o PowerShell se o tiveres
-  instalado. Em alternativa, usa PT/Batch/FindByName.bat
+- Se tiveres Windows Vista, usa PT/Batch/FindByName.bat
 
 - Se tiveres Windows XP, usa PT/Batch/FindByName.bat.
   Nao uses a versao PowerShell, o Windows XP tem uma versao
@@ -105,8 +105,8 @@ a diferentes sistemas Windows.
 Variante PowerShell (.ps1)
 --------------------------
 
-Indicada para Windows 7, Windows 8, Windows 10 e Windows 11.
-E a versao mais completa.
+Indicada para Windows 7 (com WMF 3.0 ou superior), Windows 8,
+Windows 10 e Windows 11. E a versao mais completa.
 
 Pontos especificos desta variante:
 - Mostra a data de criacao e a data de modificacao de cada item
@@ -239,8 +239,8 @@ REQUISITOS
 
 Para a variante PowerShell
 --------------------------
-- Windows com PowerShell instalado (Windows 7 SP1 ou superior ja
-  traz por defeito)
+- Windows com PowerShell 3.0 ou superior (Windows 7 SP1 precisa
+  do WMF 3.0 ou mais recente)
 - Permissoes de administrador recomendadas para aceder a todas
   as pastas sem restricoes
 
@@ -290,7 +290,7 @@ Ficheiro: D:\Trabalho\documentos_contrato.pdf
 Pasta  : D:\Backup\documentos_2024
 
 === CRIACAO DE ATALHOS ===
-Atalhos a criar em: C:\Users\Carlos\Ambiente de trabalho\Resultados_Pesquisa_20260923_190512
+Atalhos a criar em: C:\Users\Carlos\Ambiente de Trabalho\Resultados_Pesquisa_20260923_190512
 
 Atalho criado: Documentos.lnk
 Atalho criado: documentos_contrato.pdf.lnk
@@ -298,7 +298,7 @@ Atalho criado: documentos_2024.lnk
 
 === CONCLUIDO ===
 Total de atalhos criados: 3
-Pasta de atalhos: C:\Users\Carlos\Ambiente de trabalho\Resultados_Pesquisa_20260923_190512
+Pasta de atalhos: C:\Users\Carlos\Ambiente de Trabalho\Resultados_Pesquisa_20260923_190512
 Ja pode aceder a todos os itens encontrados a partir da pasta de atalhos.
 
 Abrir pasta de atalhos? (S/N): _

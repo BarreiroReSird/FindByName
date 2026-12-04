@@ -9,7 +9,7 @@
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg" alt="Licença: MIT"></a>
   <a href="#sistemas-suportados"><img src="https://img.shields.io/badge/plataforma-Windows%207%2B-0ea5e9.svg" alt="Plataforma: Windows 7+"></a>
-  <a href="#sistemas-suportados"><img src="https://img.shields.io/badge/PowerShell-5.1%2B-5391FE.svg" alt="PowerShell 5.1+"></a>
+  <a href="#sistemas-suportados"><img src="https://img.shields.io/badge/PowerShell-3.0%2B-5391FE.svg" alt="PowerShell 3.0+"></a>
   <a href="README.md"><img src="https://img.shields.io/badge/idiomas-PT%20%7C%20EN-22c55e.svg" alt="Idiomas: PT e EN"></a>
   <a href="#in%C3%ADcio-r%C3%A1pido-windows"><img src="https://img.shields.io/badge/instala%C3%A7%C3%A3o-nenhuma-8b5cf6.svg" alt="Sem instalação"></a>
 </p>
@@ -48,7 +48,7 @@ Os resultados aparecem no ecrã e é criada no Ambiente de Trabalho uma pasta co
 
 - Percorre todas as unidades disponíveis (C:, D:, E:, pen drives USB, unidades de rede mapeadas)
 - Procura ficheiros e pastas pelo **nome**, sem distinguir maiúsculas de minúsculas
-- Trata `*`, `?`, `[` e `]` como carateres literais, não como coringas
+- Na variante PowerShell, trata `*`, `?`, `[` e `]` como carateres literais; a variante Batch usa os coringas normais do `dir`
 - Ignora pastas de sistema pesadas para ser mais rápida (`\Windows\`, `\Program Files\`, `\Program Files (x86)\`, `\ProgramData\`)
 - Mostra o caminho de cada item e, na variante PowerShell, as datas de criação e modificação
 - Cria no Ambiente de Trabalho uma pasta com data/hora (`Resultados_Pesquisa_AAAAMMDD_HHMMSS` ou `Search_Results_YYYYMMDD_HHMMSS`)
@@ -59,14 +59,14 @@ Os resultados aparecem no ecrã e é criada no Ambiente de Trabalho uma pasta co
 
 | Versão do Windows | Variante recomendada |
 | --- | --- |
-| Windows 11, 10, 8.1, 8 | PowerShell (escolhida automaticamente) |
-| Windows 7 SP1 ou superior | PowerShell (escolhida automaticamente) |
-| Windows Vista | PowerShell se estiver instalado; caso contrário, Batch |
+| Windows 11, 10, 8.1, 8 | PowerShell 3.0+ (escolhida automaticamente) |
+| Windows 7 SP1 | PowerShell 3.0+ com WMF 3.0 ou mais recente, caso contrário Batch |
+| Windows Vista | Batch, ou PowerShell 3.0+ com WMF |
 | Windows XP, Server 2003/2008 | Batch |
 | Windows 2000 ou mais antigo | Batch (não testado) |
 | Linux, macOS, FreeBSD | Ainda não suportado |
 
-O lançador da raiz tenta primeiro o PowerShell e recorre automaticamente ao Batch. A variante PowerShell é a mais completa; a variante Batch existe para sistemas antigos onde o PowerShell não está disponível ou está desatualizado.
+O lançador da raiz verifica se existe PowerShell 3.0 ou mais recente e recorre automaticamente ao Batch quando o PowerShell não existe ou é mais antigo. A variante PowerShell é a mais completa; a variante Batch existe para sistemas antigos onde o PowerShell não está disponível ou está desatualizado.
 
 ## Como usar em detalhe
 

@@ -34,11 +34,11 @@ WHICH FILE TO USE DEPENDING ON YOUR OPERATING SYSTEM
 
 - If you have Windows 8 or 8.1, use ENG/PowerShell/FindByName.ps1
 
-- If you have Windows 7 (with SP1 or newer), use
-  ENG/PowerShell/FindByName.ps1
+- If you have Windows 7 (with SP1 and WMF 3.0 or newer), use
+  ENG/PowerShell/FindByName.ps1. Without WMF 3.0, use
+  ENG/Batch/FindByName.bat
 
-- If you have Windows Vista, you can try PowerShell if it is
-  installed. As an alternative, use ENG/Batch/FindByName.bat
+- If you have Windows Vista, use ENG/Batch/FindByName.bat
 
 - If you have Windows XP, use ENG/Batch/FindByName.bat.
   Do not use the PowerShell version, Windows XP ships with a
@@ -106,8 +106,8 @@ different Windows systems.
 PowerShell Variant (.ps1)
 -------------------------
 
-Recommended for Windows 7, Windows 8, Windows 10 and Windows 11.
-It is the most complete version.
+Recommended for Windows 7 (with WMF 3.0 or newer), Windows 8,
+Windows 10 and Windows 11. It is the most complete version.
 
 Specific points of this variant:
 - Shows creation date and modification date of each found item
@@ -240,8 +240,8 @@ REQUIREMENTS
 
 For the PowerShell variant
 --------------------------
-- Windows with PowerShell installed (Windows 7 SP1 or newer includes
-  it by default)
+- Windows with PowerShell 3.0 or newer (Windows 7 SP1 requires WMF 3.0
+  or newer)
 - Administrator rights recommended to access all folders without
   restrictions
 

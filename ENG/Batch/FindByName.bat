@@ -77,7 +77,8 @@ if %count% gtr 0 (
         echo.
     )
 
-    set "shortcutsFolder=%USERPROFILE%\Desktop\Search_Results_%timestamp%"
+    call :getdesktop
+    set "shortcutsFolder=!desktopFolder!\Search_Results_!timestamp!"
     mkdir "!shortcutsFolder!" 2>nul
 
     echo.
@@ -120,6 +121,14 @@ pause
 endlocal
 goto :eof
 
+:getdesktop
+set "desktopFolder="
+for /f "tokens=2,*" %%a in ('reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" /v Desktop 2^>nul') do set "desktopFolder=%%b"
+if defined desktopFolder call set "desktopFolder=%desktopFolder%"
+if not defined desktopFolder for /f "tokens=2,*" %%a in ('reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders" /v Desktop 2^>nul') do set "desktopFolder=%%b"
+if not defined desktopFolder set "desktopFolder=%USERPROFILE%\Desktop"
+exit /b
+
 :checkdrive
 setlocal
 set "drv=%1"
@@ -135,8 +144,8 @@ endlocal
 goto :eof
 
 :makedotlnk
+set /a counter+=1
 setlocal
-set /a counter=!counter!+1
 set "itemPath=%~1"
 for %%f in ("%~1") do set "itemName=%%~nxf"
 set "shortcutName=!itemName!"
@@ -146,12 +155,12 @@ if "!shortcutName!"=="" set "shortcutName=item!counter!"
 set "dup=0"
 set "testPath=!shortcutsFolder!\!shortcutName!.lnk"
 :dedupLoop
-set /a dup=!dup!+1
 if exist "!testPath!" (
+    set /a dup+=1
     set "testPath=!shortcutsFolder!\!shortcutName!(!dup!).lnk"
     goto dedupLoop
 )
-if !dup! gtr 1 set "shortcutName=!shortcutName!(!dup!)"
+if !dup! gtr 0 set "shortcutName=!shortcutName!(!dup!)"
 
 echo Set WshShell = WScript.CreateObject("WScript.Shell") > "!vbsFile!"
 echo Set lnk = WshShell.CreateShortcut("!shortcutsFolder!\!shortcutName!.lnk") >> "!vbsFile!"

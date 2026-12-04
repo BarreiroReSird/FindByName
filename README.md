@@ -9,7 +9,7 @@
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <a href="#supported-systems"><img src="https://img.shields.io/badge/platform-Windows%207%2B-0ea5e9.svg" alt="Platform: Windows 7+"></a>
-  <a href="#supported-systems"><img src="https://img.shields.io/badge/PowerShell-5.1%2B-5391FE.svg" alt="PowerShell 5.1+"></a>
+  <a href="#supported-systems"><img src="https://img.shields.io/badge/PowerShell-3.0%2B-5391FE.svg" alt="PowerShell 3.0+"></a>
   <a href="README.pt.md"><img src="https://img.shields.io/badge/languages-PT%20%7C%20EN-22c55e.svg" alt="Languages: PT and EN"></a>
   <a href="#quick-start-windows"><img src="https://img.shields.io/badge/install-none-8b5cf6.svg" alt="No installation"></a>
 </p>
@@ -48,7 +48,7 @@ The results appear on screen and a timestamped folder of shortcuts is created on
 
 - Searches every available drive (C:, D:, E:, USB drives, mapped network drives)
 - Matches files and folders by **name**, case-insensitively
-- Treats `*`, `?`, `[` and `]` as literal characters, not wildcards
+- In the PowerShell variant, treats `*`, `?`, `[` and `]` as literal characters; the Batch variant uses standard `dir` wildcards
 - Skips heavy system folders for speed (`\Windows\`, `\Program Files\`, `\Program Files (x86)\`, `\ProgramData\`)
 - Shows each item's path and, in the PowerShell variant, creation and modification dates
 - Creates a timestamped folder on the Desktop (`Search_Results_YYYYMMDD_HHMMSS` or `Resultados_Pesquisa_AAAAMMDD_HHMMSS`)
@@ -59,14 +59,14 @@ The results appear on screen and a timestamped folder of shortcuts is created on
 
 | Windows version | Recommended variant |
 | --- | --- |
-| Windows 11, 10, 8.1, 8 | PowerShell (selected automatically) |
-| Windows 7 SP1 or newer | PowerShell (selected automatically) |
-| Windows Vista | PowerShell if installed, otherwise Batch |
+| Windows 11, 10, 8.1, 8 | PowerShell 3.0+ (selected automatically) |
+| Windows 7 SP1 | PowerShell 3.0+ with WMF 3.0 or newer, otherwise Batch |
+| Windows Vista | Batch, or PowerShell 3.0+ with WMF |
 | Windows XP, Server 2003/2008 | Batch |
 | Windows 2000 or older | Batch (untested) |
 | Linux, macOS, FreeBSD | Not supported yet |
 
-The root launcher tries PowerShell first and falls back to Batch automatically. The PowerShell variant is the most complete; the Batch variant exists for older systems where PowerShell is unavailable or outdated.
+The root launcher checks for PowerShell 3.0 or newer and falls back to Batch automatically when PowerShell is missing or older. The PowerShell variant is the most complete; the Batch variant exists for older systems where PowerShell is unavailable or outdated.
 
 ## Project structure
 

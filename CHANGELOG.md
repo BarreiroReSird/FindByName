@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Clarified that literal handling of `*`, `?`, `[` and `]` applies only to the PowerShell variant, and that PowerShell 3.0+ is the minimum.
+
+### Fixed
+
+- Batch variants now resolve the real Desktop folder instead of a hardcoded localized name.
+- Fixed duplicate shortcut numbering in the Batch variants (`name(1).lnk` instead of skipping to `name(2).lnk`).
+- Fixed the Batch shortcut fallback counter, which reset on every item.
+- Root launcher now falls back to Batch when PowerShell is missing or older than 3.0.
+
 ## [1.0.0] - 2026-12-03
 
 ### Added

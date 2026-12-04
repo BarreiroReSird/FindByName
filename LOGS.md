@@ -1,5 +1,12 @@
 # LOGS
 
+## 2026-12-04
+
+- Batch variants now resolve the Desktop through the Windows known-folder registry value in both languages.
+- Fixed Batch shortcut deduplication (`name(1).lnk`) and the fallback counter.
+- Root launcher now checks the PowerShell version and falls back to Batch below 3.0.
+- Clarified the literal wildcard behaviour (PowerShell only) and the minimum PowerShell version in `README.md`, `README.pt.md`, `CONTRIBUTING.md` and `DESIGN.md`.
+
 ## 2026-12-03
 
 - Reworked the repository presentation: English-first `README.md`, full Portuguese `README.pt.md` and beginner guide `COMECE-AQUI.md`.

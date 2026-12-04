@@ -295,6 +295,8 @@ try {
 
 **Why `[Environment]::GetFolderPath('Desktop')`:** This .NET call asks Windows for the actual Desktop folder location instead of assuming it. Appending `\Desktop` to `$env:USERPROFILE` only works on an English installation; on a Portuguese system the folder is named `Ambiente de Trabalho`, so a hardcoded `\Desktop` would point to a path that does not exist. `GetFolderPath` returns the correct, localized path on any system and language.
 
+**Batch equivalent:** The Batch variants resolve the same folder by reading the `Desktop` value from `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders` (falling back to `Shell Folders` and then `%USERPROFILE%\Desktop`). This keeps every variant pointing at the real Desktop, even when it is redirected or localized.
+
 **Why place shortcuts on Desktop:** The Desktop is the most visible and accessible location for temporary output. Users can immediately see and interact with the results without navigating to a specific folder.
 
 ### 9.3: `New-Item -ItemType Directory -Force | Out-Null`
@@ -496,7 +498,7 @@ goto menu
 
 **Why `-ExecutionPolicy Bypass`:** The launcher runs the PowerShell variant as `powershell -NoProfile -ExecutionPolicy Bypass -File "..."`. This avoids the default execution-policy error that blocks unsigned local scripts, without changing any system-wide setting.
 
-**Why a Batch fallback:** If `where powershell` fails (PowerShell missing or removed), the launcher calls the matching `.bat` variant with `call`, so the tool still works on minimal or older systems.
+**Why a Batch fallback:** Before starting a variant, the launcher asks PowerShell for `$PSVersionTable.PSVersion.Major`. If PowerShell is missing or its major version is lower than 3, the launcher calls the matching `.bat` variant with `call`, so the tool still works on minimal or older systems. Version 3.0 is the minimum because the scripts use `[string]::IsNullOrWhiteSpace`, which depends on .NET 4.0.
 
 ---
 
@@ -516,7 +518,8 @@ goto menu
 | Desktop output location           | Most visible and accessible for temporary results                                       |
 | Color-coded output                | Visual hierarchy: Green=success, Red=error, Yellow=warning, Cyan=info, Gray=secondary  |
 | Escape wildcard chars             | Stops `*`, `?`, `[`, `]` in user input from acting as wildcards                         |
-| Localize Desktop path             | Uses `[Environment]::GetFolderPath('Desktop')` instead of a hardcoded folder name       |
+| Localize Desktop path             | PowerShell uses `GetFolderPath`; Batch reads the known-folder registry value            |
+| PowerShell version check          | Falls back to Batch when PowerShell is older than 3.0, matching the script requirements |
 | 200-result safety cap             | Prevents flooding the Desktop with thousands of shortcuts                               |
 | Root bilingual launcher           | Single double-click entry point; no language guesswork needed                           |
 | Batch double backslash in findstr | A trailing `\` before a quote is an escaped quote in `cmd.exe`, which breaks the filter |

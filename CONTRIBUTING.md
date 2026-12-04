@@ -37,7 +37,7 @@ There is no build step and no external dependencies.
 
 Requirements:
 
-- Windows with PowerShell 5.1 or newer (PowerShell 7 works too)
+- Windows with PowerShell 3.0 or newer (5.1 recommended; PowerShell 7 works too)
 - `cmd.exe` for the Batch variants
 
 Repository layout:

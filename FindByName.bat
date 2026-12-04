@@ -4,8 +4,8 @@ REM  GitHub: @BarreiroReSird
 REM
 REM  Entry point for the whole project. Shows a language menu, then runs
 REM  the matching PowerShell variant. Falls back to the Batch variant if
-REM  PowerShell is not available. The -ExecutionPolicy Bypass flag avoids
-REM  the script execution policy error.
+REM  PowerShell is missing or older than 3.0. The -ExecutionPolicy Bypass
+REM  flag avoids the script execution policy error.
 
 @echo off
 setlocal
@@ -44,8 +44,10 @@ goto run
 
 :run
 cls
-where powershell >nul 2>nul
-if errorlevel 1 goto runBatch
+set "psMajor="
+for /f "usebackq delims=" %%v in (`powershell -NoProfile -Command "$PSVersionTable.PSVersion.Major" 2^>nul`) do set "psMajor=%%v"
+if not defined psMajor goto runBatch
+if %psMajor% LSS 3 goto runBatch
 powershell -NoProfile -ExecutionPolicy Bypass -File "%ps1%"
 echo.
 pause
