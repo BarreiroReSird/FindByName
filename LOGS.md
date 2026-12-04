@@ -2,6 +2,11 @@
 
 ## 2026-12-04
 
+- License switched from MIT to GPL-3.0; `LICENSE`, `README.md`, `README.pt.md` and `assets/banner.svg` updated.
+- The `v1.0.0` tag was moved to the GPL commit so the release ships under GPL-3.0; earlier commits remain MIT.
+- GitHub release v1.0.0 published with `FindByName-v1.0.0.zip` asset; repository description and topics set via API.
+- `TASKS.md` updated: release and repo metadata tasks completed, registry search moved to studies.
+- Git configured to use the GitHub noreply email for this repository.
 - Batch variants now resolve the Desktop through the Windows known-folder registry value in both languages.
 - Fixed Batch shortcut deduplication (`name(1).lnk`) and the fallback counter.
 - Root launcher now checks the PowerShell version and falls back to Batch below 3.0.
