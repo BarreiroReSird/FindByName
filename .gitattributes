@@ -1,6 +1,9 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Auto detect text files and normalize to LF in the repository
+* text=auto eol=lf
 
 # Windows batch files must keep CRLF line endings or they break
 *.bat text eol=crlf
 *.cmd text eol=crlf
+
+# Plain-text guides keep CRLF for older Windows Notepad
+*.txt text eol=crlf

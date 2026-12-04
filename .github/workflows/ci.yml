@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  powershell:
+    name: PowerShell analysis
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+
+      - name: Analyze scripts
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path . -Filter *.ps1 -Recurse -File
+          $issues = @()
+          foreach ($file in $files) {
+            $issues += Invoke-ScriptAnalyzer -Path $file.FullName -Severity Error
+          }
+          if ($issues.Count -gt 0) {
+            $issues | Format-Table -AutoSize
+            throw "PSScriptAnalyzer found $($issues.Count) error(s)."
+          }
+          Write-Host "No PowerShell errors found in $($files.Count) file(s)."
+
+  batch:
+    name: Batch sanity check
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify batch files use CRLF
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path . -Filter *.bat -Recurse -File
+          if ($files.Count -eq 0) { throw "No .bat files found." }
+          foreach ($file in $files) {
+            $bytes = [System.IO.File]::ReadAllBytes($file.FullName)
+            $hasCrlf = $false
+            for ($i = 0; $i -lt $bytes.Length - 1; $i++) {
+              if ($bytes[$i] -eq 13 -and $bytes[$i + 1] -eq 10) { $hasCrlf = $true; break }
+            }
+            if (-not $hasCrlf) { throw "$($file.Name) does not use CRLF line endings." }
+          }
+          Write-Host "Checked $($files.Count) batch file(s)."

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="780" viewBox="0 0 1000 780" role="img" aria-label="FindByName console output example">
+  <defs>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1728"/>
+      <stop offset="100%" stop-color="#0a1220"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="780" rx="16" fill="url(#win)"/>
+  <rect x="1" y="1" width="998" height="778" rx="15" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+
+  <path d="M0 16 A16 16 0 0 1 16 0 H984 A16 16 0 0 1 1000 16 V40 H0 Z" fill="#111c2e"/>
+  <circle cx="26" cy="20" r="6" fill="#ff5f56"/>
+  <circle cx="46" cy="20" r="6" fill="#ffbd2e"/>
+  <circle cx="66" cy="20" r="6" fill="#27c93f"/>
+  <text x="500" y="25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">FindByName - terminal</text>
+
+  <g font-family="Cascadia Mono, Consolas, monospace" font-size="14" xml:space="preserve">
+    <text x="36" y="80" fill="#22d3ee">$ .\FindByName.ps1</text>
+    <text x="36" y="101" fill="#cbd5e1"> </text>
+    <text x="36" y="122" fill="#38bdf8">  ============================================</text>
+    <text x="36" y="143" fill="#f8fafc">            F I N D B Y N A M E</text>
+    <text x="36" y="164" fill="#38bdf8">  ============================================</text>
+    <text x="36" y="185" fill="#94a3b8">  Pesquisa de Ficheiros/Pastas</text>
+    <text x="36" y="206" fill="#94a3b8">  por Carlos 'ReSird' Barreiro</text>
+    <text x="36" y="227" fill="#38bdf8">  ============================================</text>
+    <text x="36" y="248" fill="#cbd5e1"> </text>
+    <text x="36" y="269" fill="#f8fafc">Introduza o nome da pasta/ficheiro a procurar: documentos</text>
+    <text x="36" y="290" fill="#cbd5e1"> </text>
+    <text x="36" y="311" fill="#fbbf24">Pesquisa por 'documentos' em todas as unidades em curso...</text>
+    <text x="36" y="332" fill="#fbbf24">Pode demorar alguns minutos...</text>
+    <text x="36" y="353" fill="#cbd5e1"> </text>
+    <text x="36" y="374" fill="#22d3ee">Pesquisa em C:\ em curso...</text>
+    <text x="36" y="395" fill="#22d3ee">Pesquisa em D:\ em curso...</text>
+    <text x="36" y="416" fill="#cbd5e1"> </text>
+    <text x="36" y="437" fill="#4ade80">=== RESULTADOS DA PESQUISA ===</text>
+    <text x="36" y="458" fill="#22d3ee">Foram encontrados 3 itens que correspondem a 'documentos':</text>
+    <text x="36" y="479" fill="#cbd5e1"> </text>
+    <text x="36" y="500" fill="#f8fafc">Pasta    : C:\Users\Carlos\Documentos</text>
+    <text x="36" y="521" fill="#f8fafc">Ficheiro : D:\Trabalho\documentos_contrato.pdf</text>
+    <text x="36" y="542" fill="#f8fafc">Pasta    : D:\Backup\documentos_2024</text>
+    <text x="36" y="563" fill="#cbd5e1"> </text>
+    <text x="36" y="584" fill="#4ade80">=== CRIACAO DE ATALHOS ===</text>
+    <text x="36" y="605" fill="#94a3b8">Atalho criado: Documentos.lnk</text>
+    <text x="36" y="626" fill="#94a3b8">Atalho criado: documentos_contrato.pdf.lnk</text>
+    <text x="36" y="647" fill="#94a3b8">Atalho criado: documentos_2024.lnk</text>
+    <text x="36" y="668" fill="#cbd5e1"> </text>
+    <text x="36" y="689" fill="#4ade80">=== CONCLUIDO ===</text>
+    <text x="36" y="710" fill="#22d3ee">Total de atalhos criados: 3</text>
+    <text x="36" y="731" fill="#fbbf24">Abrir pasta de atalhos? (S/N): S</text>
+  </g>
+</svg>

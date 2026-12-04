@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="FindByName - find missing files and leftover folders on Windows">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="55%" stop-color="#0f1b33"/>
+      <stop offset="100%" stop-color="#0a2540"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="0%" r="85%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="300" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="300" rx="24" fill="url(#glow)"/>
+  <rect x="1" y="1" width="1198" height="298" rx="23" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+
+  <g transform="translate(130,150)">
+    <circle r="60" fill="#22d3ee" opacity="0.06"/>
+    <circle r="60" fill="none" stroke="url(#accent)" stroke-width="12"/>
+    <line x1="43" y1="43" x2="94" y2="94" stroke="url(#accent)" stroke-width="18" stroke-linecap="round"/>
+    <path d="M -24 8 L -7 -9 L 6 4 L 27 -21" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  </g>
+
+  <text x="248" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">Find<tspan fill="#22d3ee">By</tspan>Name</text>
+  <text x="250" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#94a3b8">Find missing files. Clean up leftovers.</text>
+  <text x="250" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#64748b">Windows  ·  PowerShell + Batch  ·  Português &amp; English</text>
+
+  <g transform="translate(884,96)">
+    <rect width="262" height="42" rx="10" fill="#0f1b33" stroke="#1e3a5f"/>
+    <rect x="14" y="13" width="16" height="16" rx="4" fill="#22d3ee" opacity="0.85"/>
+    <text x="42" y="27" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#cbd5e1">Documentos.lnk</text>
+
+    <rect y="54" width="262" height="42" rx="10" fill="#0f1b33" stroke="#1e3a5f"/>
+    <rect x="14" y="67" width="16" height="16" rx="4" fill="#38bdf8" opacity="0.85"/>
+    <text x="42" y="81" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#cbd5e1">documentos_contrato.pdf.lnk</text>
+
+    <rect y="108" width="262" height="42" rx="10" fill="#0f1b33" stroke="#1e3a5f"/>
+    <rect x="14" y="121" width="16" height="16" rx="4" fill="#22d3ee" opacity="0.85"/>
+    <text x="42" y="135" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#cbd5e1">documentos_2024.lnk</text>
+  </g>
+
+  <text x="250" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#475569">MIT licensed  ·  No installation  ·  Open source</text>
+</svg>
