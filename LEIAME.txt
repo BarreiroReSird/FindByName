@@ -17,8 +17,8 @@ Batch ENG e Batch PT) funcionam sem permissoes de administrador para
 a pesquisa normal. No entanto, algumas pastas protegidas do sistema e
 pastas de outros utilizadores no mesmo PC so podem ser acedidas com
 permissoes de administrador. Para obter resultados a 100% em todo o
-disco, execute o script ou o ficheiro .bat clicando com o botao
-direito e escolhendo "Executar como administrador".
+disco, execute o script ou o ficheiro .bat com o botao direito
+e escolha "Executar como administrador".
 
 
 QUAL FICHEIRO USAR CONFORME O SISTEMA OPERATIVO
@@ -142,7 +142,7 @@ ficheiro FindByName.bat que esta na raiz do projeto:
 1. Aparece um menu com [1] Portugues, [2] English e [0] Sair.
 2. Escolher 1 para Portugues ou 2 para Ingles.
 3. O lancador executa automaticamente a variante PowerShell
-   (contornando a politica de execucao) ou, se o PowerShell nao
+   (a politica de execucao e ignorada) ou, se o PowerShell nao
    estiver disponivel, a variante Batch.
 
 
@@ -184,7 +184,7 @@ Batch (.bat)
 
 2. Navegar ate a pasta onde se encontra o ficheiro .bat
 
-3. Executar o ficheiro escrevendo o nome:
+3. Executar o ficheiro e escrever o nome:
      FindByName.bat
 
    Em alternativa, pode fazer duplo clique no ficheiro diretamente
@@ -218,7 +218,7 @@ O QUE A FERRAMENTA FAZ
     \ProgramData\
 - O termo de pesquisa e tratado como texto literal: caracteres como
   * ? [ ] sao procurados como carateres normais e nao funcionam como
-  coringas, evitando resultados inesperados
+  coringas, o que evita resultados inesperados
 - Antes de criar os atalhos, se forem encontrados mais de 200 itens,
   avisa e pede confirmacao (S/N) antes de continuar. Isto evita criar
   milhares de atalhos sem querer
@@ -317,7 +317,7 @@ administrador.
 
 Unidades de rede e USB
 ----------------------
-O script percorre todas as letras de unidade disponiveis, incluindo
+O script percorre todas as letras de unidade disponiveis, tais como
 unidades de rede mapeadas e pen drives USB que estejam ligadas no
 momento.
 

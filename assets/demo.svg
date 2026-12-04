@@ -13,7 +13,7 @@
   <circle cx="26" cy="20" r="6" fill="#ff5f56"/>
   <circle cx="46" cy="20" r="6" fill="#ffbd2e"/>
   <circle cx="66" cy="20" r="6" fill="#27c93f"/>
-  <text x="500" y="25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">FindByName — terminal</text>
+  <text x="500" y="25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">FindByName - terminal</text>
 
   <g font-family="Cascadia Mono, Consolas, monospace" font-size="14" xml:space="preserve">
     <text x="36" y="80" fill="#22d3ee">$ .\FindByName.ps1</text>

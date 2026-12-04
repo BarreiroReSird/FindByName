@@ -1,6 +1,6 @@
 # COMECE AQUI
 
-Guia simples para quem só quer usar o FindByName — sem programar, sem instalar nada.
+Guia simples para quem só quer usar o FindByName, sem programar, sem instalar nada.
 
 O FindByName procura ficheiros e pastas **pelo nome** em todas as unidades do computador e junta os resultados numa pasta de atalhos no Ambiente de Trabalho. É útil para:
 
@@ -16,14 +16,14 @@ O FindByName procura ficheiros e pastas **pelo nome** em todas as unidades do co
 - O projeto FindByName (uma pasta com vários ficheiros).
 - Não precisas de instalar nada.
 
-## Passo 1 — Descarregar
+## Passo 1: Descarregar
 
 1. Abre a página do projeto no GitHub.
 2. Clica no botão verde **Code** e depois em **Download ZIP**.
 3. Vai à pasta **Transferências**, clica com o botão direito no ficheiro ZIP e escolhe **Extrair tudo**.
 4. Guarda a pasta extraída onde for fácil de encontrar (por exemplo, no Ambiente de Trabalho).
 
-## Passo 2 — Abrir
+## Passo 2: Abrir
 
 1. Entra na pasta `FindByName`.
 2. Faz **duplo clique** em `FindByName.bat`.
@@ -31,7 +31,7 @@ O FindByName procura ficheiros e pastas **pelo nome** em todas as unidades do co
 
 Se o Windows mostrar um aviso azul do SmartScreen, clica em **Mais informações** e depois em **Executar mesmo assim**. O projeto é de código aberto e podes confirmar a origem em github.com/BarreiroReSird/FindByName.
 
-## Passo 3 — Pesquisar
+## Passo 3: Pesquisar
 
 1. No menu, escreve `1` e prime **Enter** para Português (ou `2` para inglês).
 2. Escreve o nome que procuras. Por exemplo: `documentos` ou `adobe`.
@@ -88,6 +88,6 @@ Não. Neste momento é só para Windows.
 
 ## Quero saber mais
 
-- [README.pt.md](README.pt.md) — documentação completa em português
-- [README.md](README.md) — documentação em inglês
-- [SECURITY.md](SECURITY.md) — segurança e como reportar problemas
+- [README.pt.md](README.pt.md): documentação completa em português
+- [README.md](README.md): documentação em inglês
+- [SECURITY.md](SECURITY.md): segurança e como reportar problemas

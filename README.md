@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="FindByName - find missing files and leftover folders on Windows" width="100%">
+<img src="assets/banner.svg" alt="FindByName - find lost files and leftover folders on Windows" width="100%">
 
 <h1>FindByName</h1>
 
-<p><strong>Find missing files and leftover folders from uninstalled programs — across every Windows drive.</strong></p>
+<p><strong>Find lost files and leftover folders from uninstalled programs on every Windows drive.</strong></p>
 
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
@@ -22,9 +22,9 @@
 
 ## Why FindByName?
 
-Uninstalling a program often leaves folders and files behind. And when a file "disappears", you usually remember its name but not where it went.
+When you uninstall a program, folders and files often stay behind. And when a file "disappears", you usually remember its name but not where it went.
 
-FindByName searches **all your drives by name** and creates a folder of **shortcuts** on your Desktop, so you can inspect and clean things up safely — without moving or deleting anything automatically.
+FindByName searches **all your drives by name** and creates a folder of **shortcuts** on your Desktop, so you can inspect and clean things up safely. It never moves or deletes anything automatically.
 
 > [!NOTE]
 > FindByName never deletes or moves your files. It only reads names and creates shortcuts. You stay in control.
@@ -37,7 +37,7 @@ FindByName searches **all your drives by name** and creates a folder of **shortc
 
 1. Download the project: **Code → Download ZIP**, then extract it anywhere.
 2. Double-click **`FindByName.bat`**.
-3. Choose **`1` for Portuguese** or **`2` for English**, type the name you are looking for, and press **Enter**.
+3. Choose **`1` for Portuguese** or **`2` for English**, type the name you want, and press **Enter**.
 
 The results appear on screen and a timestamped folder of shortcuts is created on your Desktop.
 
@@ -52,8 +52,8 @@ The results appear on screen and a timestamped folder of shortcuts is created on
 - Skips heavy system folders for speed (`\Windows\`, `\Program Files\`, `\Program Files (x86)\`, `\ProgramData\`)
 - Shows each item's path and, in the PowerShell variant, creation and modification dates
 - Creates a timestamped folder on the Desktop (`Search_Results_YYYYMMDD_HHMMSS` or `Resultados_Pesquisa_AAAAMMDD_HHMMSS`)
-- Creates one `.lnk` shortcut per result, deduplicating repeated names (`photo.jpg.lnk`, `photo.jpg(1).lnk`, …)
-- Asks for confirmation before creating more than 200 shortcuts
+- Creates one `.lnk` shortcut per result and deduplicates repeated names (`photo.jpg.lnk`, `photo.jpg(1).lnk`, …)
+- Asks for confirmation before it creates more than 200 shortcuts
 
 ## Supported systems
 
@@ -103,8 +103,8 @@ See [SECURITY.md](SECURITY.md) for the security policy and how to report an issu
 **Does it delete anything?**
 No. It only searches and creates shortcuts.
 
-**Why shortcuts instead of moving files?**
-Shortcuts are non-destructive: deleting a shortcut never touches the original file.
+**Why shortcuts instead of file moves?**
+Shortcuts are non-destructive: if you delete a shortcut, the original file stays untouched.
 
 **Does it search inside file contents?**
 No, only file and folder names.
@@ -120,13 +120,13 @@ In a timestamped folder on your Desktop.
 
 ## Documentation
 
-- [COMECE-AQUI.md](COMECE-AQUI.md) — step-by-step guide for non-technical users (Portuguese)
-- [README.pt.md](README.pt.md) — full Portuguese documentation
-- [DESIGN.md](DESIGN.md) — technical explanation of every command and design decision
-- [CHANGELOG.md](CHANGELOG.md) — version history
-- [SECURITY.md](SECURITY.md) — how to report a security issue
+- [COMECE-AQUI.md](COMECE-AQUI.md): step-by-step guide for non-technical users (Portuguese)
+- [README.pt.md](README.pt.md): full Portuguese documentation
+- [DESIGN.md](DESIGN.md): technical explanation of every command and design decision
+- [CHANGELOG.md](CHANGELOG.md): version history
+- [SECURITY.md](SECURITY.md): how to report a security issue
 
-## Contributing
+## Contribute
 
 Contributions are welcome, in Portuguese or English. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) first.
 

@@ -1,4 +1,4 @@
-# Contributing to FindByName
+# Contribute to FindByName
 
 Obrigado pelo interesse! / Thanks for your interest!
 
@@ -15,9 +15,9 @@ You can contribute in **Portuguese or English**. Issues, ideas, documentation fi
 
 - Search the [existing issues](https://github.com/BarreiroReSird/FindByName/issues) to avoid duplicates.
 - Read the [README](README.md) and the [FAQ](README.md#faq).
-- Use the issue templates when opening a new issue.
+- Use the issue templates when you open a new issue.
 
-## Reporting a bug
+## Report a bug
 
 Please include:
 
@@ -27,7 +27,7 @@ Please include:
 - Your Windows version
 - Any error message or screenshot
 
-## Suggesting a feature
+## Suggest a feature
 
 Explain the problem first, then your idea and any alternatives. The current scope is deliberately small: **search by name and create shortcuts**. Features that delete or move files are out of scope for now.
 
@@ -56,9 +56,9 @@ Run a variant directly, or use the root launcher:
 FindByName.bat
 ```
 
-## Testing checklist
+## Test checklist
 
-Before opening a pull request, please test the behaviour you changed:
+Before you open a pull request, please test the behaviour you changed:
 
 - [ ] All four variants still start and run
 - [ ] Empty input is rejected
@@ -75,7 +75,7 @@ Before opening a pull request, please test the behaviour you changed:
 - Keep console messages **ASCII-only** (no accents) for compatibility with older Windows code pages.
 - PowerShell: 4-space indentation, no external modules.
 - Batch: keep CRLF line endings and be careful with delayed expansion.
-- Keep the PT and ENG variants in sync when changing behaviour.
+- Keep the PT and ENG variants in sync when behaviour changes.
 - Do not add dependencies or network access.
 - Do not require administrator rights for normal searches.
 - Update the documentation when behaviour changes: `README.md`, `README.pt.md`, `CHANGELOG.md` and `DESIGN.md`.
@@ -85,7 +85,7 @@ Before opening a pull request, please test the behaviour you changed:
 Use clear, conventional commit messages:
 
 ```text
-feat: add confirmation before creating shortcuts
+feat: add confirmation before shortcut creation
 fix: handle names with brackets correctly
 docs: clarify administrator permissions
 ```
@@ -96,8 +96,8 @@ docs: clarify administrator permissions
 - Describe what changed and how you tested it.
 - Update the documentation and changelog.
 - Do not commit generated files, temporary files or secrets.
-- Maintainers may ask for adjustments before merging.
+- Maintainers may ask for adjustments before a merge.
 
 ## Code of conduct
 
-By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+If you participate, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).

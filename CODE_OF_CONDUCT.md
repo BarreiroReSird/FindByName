@@ -2,7 +2,7 @@
 
 ## Our commitment
 
-We want FindByName to be a welcoming project for everyone, regardless of experience, language, nationality, gender, identity or background. Portuguese and English are both welcome.
+We want FindByName to be a project where everyone feels welcome, regardless of experience, language, nationality, gender, identity or background. Portuguese and English are both welcome.
 
 ## Expected behaviour
 
@@ -15,15 +15,15 @@ We want FindByName to be a welcoming project for everyone, regardless of experie
 ## Unacceptable behaviour
 
 - Harassment, insults, discrimination or personal attacks.
-- Publishing private information without permission.
-- Spam, trolling or deliberately disruptive behaviour.
+- Publish private information without permission.
+- Spam, provocation or deliberately disruptive behaviour.
 - Any conduct that would reasonably make others feel unwelcome.
 
 ## Scope
 
 This code applies to all project spaces: issues, pull requests, discussions, commit messages and any other communication related to the project.
 
-## Reporting
+## Report a problem
 
 If you experience or witness unacceptable behaviour, contact the maintainer through the GitHub profile [@BarreiroReSird](https://github.com/BarreiroReSird). Reports will be handled discreetly.
 

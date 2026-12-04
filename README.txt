@@ -14,10 +14,10 @@ project can be found at the GitHub profile @BarreiroReSird.
 Important note about administrator permissions:
 All 4 variants of the tool (PowerShell ENG, PowerShell PT, Batch ENG
 and Batch PT) work without administrator permissions for regular
-searching. However, some protected system folders and folders from
+search. However, some protected system folders and folders from
 other users on the same PC can only be accessed with administrator
 permissions. To get 100% results across the entire disk, run the
-script or .bat file by right clicking and choosing "Run as
+script or .bat file with a right-click and then choose "Run as
 administrator".
 
 
@@ -42,8 +42,8 @@ WHICH FILE TO USE DEPENDING ON YOUR OPERATING SYSTEM
 
 - If you have Windows XP, use ENG/Batch/FindByName.bat.
   Do not use the PowerShell version, Windows XP ships with a
-  very old PowerShell version that does not guarantee
-  everything works.
+very old PowerShell version that does not guarantee
+all features work.
 
 - If you have Windows Server 2003 or 2008, use
   ENG/Batch/FindByName.bat
@@ -111,7 +111,7 @@ It is the most complete version.
 
 Specific points of this variant:
 - Shows creation date and modification date of each found item
-- Has coloured output for better reading
+- Has coloured output for better readability
 - Creates shortcuts directly through PowerShell without extra
   temporary files
 
@@ -144,7 +144,7 @@ FindByName.bat file at the project root:
    (Exit).
 2. Pick 1 for Portuguese or 2 for English.
 3. The launcher automatically runs the PowerShell variant
-   (bypassing the execution policy) or, if PowerShell is not
+   (the execution policy is bypassed) or, if PowerShell is not
    available, the Batch variant.
 
 
@@ -161,7 +161,7 @@ PowerShell (.ps1)
      .\FindByName.ps1
 
    Note: if you get an error about script execution policy,
-   try running this first:
+   try this first:
      Set-ExecutionPolicy -Scope Process Bypass
    This change applies only to the current PowerShell window and
    closes when the window closes.
@@ -186,7 +186,7 @@ Batch (.bat)
 
 2. Navigate to the folder where the .bat file is located
 
-3. Run the file by typing its name:
+3. Run the file and type its name:
      FindByName.bat
 
    Alternatively, you can double-click the file directly in
@@ -219,10 +219,10 @@ WHAT THE TOOL DOES
     \ProgramData\
 - The search term is treated as literal text: characters such as
   * ? [ ] are searched as normal characters and do not act as
-  wildcards, avoiding unexpected results
-- Before creating shortcuts, if more than 200 items are found, it
-  warns and asks for confirmation (Y/N) before continuing. This
-  avoids creating thousands of shortcuts by accident
+   wildcards, which avoids unexpected results
+- Before it creates shortcuts, if more than 200 items are found, it
+   warns and asks for confirmation (Y/N) before it continues. This
+   avoids the creation of thousands of shortcuts by accident
 - Shows the results found on screen
 - Creates a folder on the Desktop named
   Search_Results_YYYYMMDD_HHMMSS       (ENG version)
@@ -230,7 +230,7 @@ WHAT THE TOOL DOES
   Resultados_Pesquisa_AAAAMMDD_HHMMSS  (PT version)
 - Inside that folder, creates a shortcut (.lnk) for each found item
 - If items share the same name, a number in parentheses is added
-  to avoid overwriting:
+   to avoid any overwrite:
   Documents(1).lnk, Documents(2).lnk, etc.
 - At the end, asks if the user wants to open the shortcuts folder
 
@@ -281,7 +281,7 @@ It can take a few minutes...
 Search in C:\ in progress...
 Search in D:\ in progress...
 
-After finding results:
+After the results are found:
 
 === SEARCH RESULTS ===
 3 items were found that match 'documents':
@@ -312,13 +312,13 @@ Permissions
 -----------
 Some system folders are protected and cannot be read without
 administrator rights. The script skips those folders instead of
-stopping with an error. If you need to search everything, run the
+stopping with an error. If you need to search all folders, run the
 script as administrator.
 
 
 Network drives and USB
 ----------------------
-The script goes through all available drive letters, including
+The script goes through all available drive letters, such as
 mapped network drives and USB pen drives connected at the time.
 
 

@@ -32,7 +32,7 @@ Write-Host ""
 
 **Why `Write-Host`:** This cmdlet writes directly to the console host. Unlike `Write-Output`, it does not produce objects that could be captured or piped. This is the correct choice for user-facing display messages.
 
-**Why `-ForegroundColor`:** Colors differentiate information hierarchy — Cyan for borders (decorative), White for the title (primary), Gray for subtitle and author (secondary).
+**Why `-ForegroundColor`:** Colors differentiate information hierarchy: Cyan for borders (decorative), White for the title (primary), Gray for subtitle and author (secondary).
 
 **Why this approach:** The banner provides immediate visual confirmation that the script loaded correctly and identifies the project and author. The spacing with `""` at the top and bottom adds visual separation from any previous console output.
 
@@ -55,9 +55,9 @@ do {
 
 **Why `[string]::IsNullOrWhiteSpace()`:** This .NET static method catches three invalid states in one call:
 
-- `$null` — user pressed Enter without typing
-- Empty string `""` — user typed nothing
-- Whitespace only `"   "` — user typed only spaces
+- `$null`: user pressed Enter without typing
+- Empty string `""`: user typed nothing
+- Whitespace only `"   "`: user typed only spaces
 
 Using `$searchTerm -eq ""` alone would miss whitespace-only input, which would produce no useful search results.
 
@@ -150,7 +150,7 @@ try {
 
 **Why `-ErrorAction SilentlyContinue`:** During recursive traversal, the script will encounter directories it cannot access (permission denied, symbolic links to non-existent targets, etc.). This flag suppresses error messages for inaccessible items and continues processing. Without it, the script would halt or flood the console with red error messages.
 
-### 6.2: First `Where-Object` — Name Matching
+### 6.2: First `Where-Object`: Name Matching
 
 ```powershell
 $_.Name -like $namePattern
@@ -158,7 +158,7 @@ $_.Name -like $namePattern
 
 **What it does:** Filters items whose name contains the search term as a substring.
 
-**Why `-like` with wildcards:** The `-like` operator supports wildcard patterns. `$namePattern` was built in Section 4b as `*...*` around the escaped term, which performs a substring match — it matches any item whose name contains the search term anywhere.
+**Why `-like` with wildcards:** The `-like` operator supports wildcard patterns. `$namePattern` was built in Section 4b as `*...*` around the escaped term, which performs a substring match: it matches any item whose name contains the search term anywhere.
 
 **Why a single condition:** Earlier versions repeated the match three times (original, `.ToLower()` and `.ToUpper()`). That was redundant because PowerShell's `-like` operator is already case-insensitive by default on Windows. A single comparison against the pre-built, escaped pattern gives the same result with less work and avoids the wildcard-matching bug described in Section 4b.
 
@@ -166,7 +166,7 @@ $_.Name -like $namePattern
 
 **Why not `-match` (regex):** The `-like` operator is simpler and more predictable for basic wildcard matching. Regex would be overkill and could introduce unexpected behavior if the user's search term contains regex metacharacters (e.g., dots, parentheses).
 
-### 6.3: Second `Where-Object` — System Folder Exclusion
+### 6.3: Second `Where-Object`: System Folder Exclusion
 
 ```powershell
 $_.FullName -notlike "*\Windows\*" -and
@@ -179,10 +179,10 @@ $_.FullName -notlike "*\ProgramData\*"
 
 **Why these four folders:**
 
-- `\Windows\` — Contains the operating system itself. Thousands of files with system names that users rarely need to access directly.
-- `\Program Files\` — Installed 64-bit applications. Typically not user-managed files.
-- `\Program Files (x86)\` — Installed 32-bit applications. Same reasoning.
-- `\ProgramData\` — Application configuration data. Not user-facing files.
+- `\Windows\`: Contains the operating system itself. Thousands of files with system names that users rarely need to access directly.
+- `\Program Files\`: Installed 64-bit applications. Typically not user-managed files.
+- `\Program Files (x86)\`: Installed 32-bit applications. Same reasoning.
+- `\ProgramData\`: Application configuration data. Not user-facing files.
 
 **Why `-notlike` with wildcards on `FullName`:** Using `FullName` (the complete path) ensures we catch items nested anywhere within these directories, not just at the top level. The `*\...\*` pattern matches any path that contains the excluded folder name anywhere.
 
@@ -228,7 +228,7 @@ if ($allResults.Count -gt 0) {
 
 **What it does:** Checks if any results were found.
 
-**Why `.Count` property:** Every PowerShell array has a `.Count` property. This is the idiomatic way to check array length. `-gt 0` is used instead of `-ne 0` for clarity — we only care about the positive case.
+**Why `.Count` property:** Every PowerShell array has a `.Count` property. This is the idiomatic way to check array length. `-gt 0` is used instead of `-ne 0` for clarity, because we only care about the positive case.
 
 ### 8.2: `$item.PSIsContainer`
 
@@ -391,7 +391,7 @@ Write-Host "Created shortcut: $(Split-Path $shortcutPath -Leaf)" -ForegroundColo
 
 **What it does:** Shows each shortcut as it's created.
 
-**Why `Split-Path -Leaf`:** Extracts just the filename from the full path. Showing only the filename keeps the output clean — the full path would be redundant since all shortcuts are in the same folder.
+**Why `Split-Path -Leaf`:** Extracts just the filename from the full path. Showing only the filename keeps the output clean, since the full path would be redundant since all shortcuts are in the same folder.
 
 **Why Gray color:** Progress messages are secondary information. Gray makes them visible without distracting from the main output.
 
@@ -453,7 +453,7 @@ if ($openFolder -eq "Y" -or $openFolder -eq "y") {
 - The item is in a system folder that was excluded
 - The item doesn't exist on this machine
 
-**Why Red:** Red signals a "failure" state — no results found. It draws attention to the message.
+**Why Red:** Red signals a "failure" state: no results found. It draws attention to the message.
 
 ---
 
@@ -490,7 +490,7 @@ goto menu
 
 **What it does:** Presents a bilingual menu, then runs the matching language variant of the tool.
 
-**Why a launcher exists:** The project ships four script files (PT/ENG × PowerShell/Batch). A new user does not know which one to pick. The launcher gives a single, double-clickable entry point that works both for an English-speaking and a Portuguese-speaking audience, and hides the folder layout.
+**Why a launcher exists:** The project ships four script files (PT/ENG and PowerShell/Batch). A new user does not know which one to pick. The launcher gives a single, double-clickable entry point that works both for an English-speaking and a Portuguese-speaking audience, and hides the folder layout.
 
 **Why a menu instead of automatic language detection:** Language could be inferred from environment variables or the system locale, but those are not reliable on all Windows versions and can guess wrong. An explicit menu is unambiguous and needs no configuration.
 
@@ -514,7 +514,7 @@ goto menu
 | Shortcut name truncation          | Stays within Windows MAX_PATH limit                                                     |
 | Deduplication counter             | Handles multiple files with the same name                                               |
 | Desktop output location           | Most visible and accessible for temporary results                                       |
-| Color-coded output                | Visual hierarchy — Green=success, Red=error, Yellow=warning, Cyan=info, Gray=secondary  |
+| Color-coded output                | Visual hierarchy: Green=success, Red=error, Yellow=warning, Cyan=info, Gray=secondary  |
 | Escape wildcard chars             | Stops `*`, `?`, `[`, `]` in user input from acting as wildcards                         |
 | Localize Desktop path             | Uses `[Environment]::GetFolderPath('Desktop')` instead of a hardcoded folder name       |
 | 200-result safety cap             | Prevents flooding the Desktop with thousands of shortcuts                               |

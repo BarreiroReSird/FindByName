@@ -8,10 +8,12 @@
 - Added issue and pull request templates, plus a CI workflow (PSScriptAnalyzer and batch CRLF check).
 - Added `.editorconfig`.
 - Updated `TASKS.md`, `README.txt` and `LEIAME.txt`.
+- Removed all em/en dashes and replaced them with commas, colons or plain hyphens.
+- Removed the remaining Portuguese gerunds from `LEIAME.txt`.
 
 ## 2026-11-24
 
-- Rule: whenever the project is modified, always update all `.md` files and `.git` tracking.
+- Rule: whenever the project is modified, always update all `.md` files and the `.git` state.
 
 ## 2026-11-24
 

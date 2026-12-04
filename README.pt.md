@@ -4,7 +4,7 @@
 
 <h1>FindByName</h1>
 
-<p><strong>Encontre ficheiros desaparecidos e restos de programas desinstalados — em todas as unidades do Windows.</strong></p>
+<p><strong>Encontre ficheiros desaparecidos e restos de programas desinstalados em todas as unidades do Windows.</strong></p>
 
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg" alt="Licença: MIT"></a>
@@ -24,7 +24,7 @@
 
 Quando desinstalas um programa, muitas vezes ficam pastas e ficheiros para trás. E quando um ficheiro "desaparece", normalmente lembras-te do nome mas não de onde foi parar.
 
-O FindByName procura **em todas as unidades, pelo nome**, e cria uma pasta de **atalhos** no Ambiente de Trabalho. Assim podes inspecionar e limpar com segurança — sem mover nem apagar nada automaticamente.
+O FindByName procura **em todas as unidades, pelo nome**, e cria uma pasta de **atalhos** no Ambiente de Trabalho. Assim podes inspecionar e limpar com segurança, sem mover nem apagar nada automaticamente.
 
 > [!NOTE]
 > O FindByName nunca apaga nem move os teus ficheiros. Apenas lê nomes e cria atalhos. O controlo fica sempre contigo.
@@ -161,11 +161,11 @@ Numa pasta com data/hora no Ambiente de Trabalho.
 
 ## Documentação
 
-- [COMECE-AQUI.md](COMECE-AQUI.md) — guia passo a passo para quem não é técnico
-- [README.md](README.md) — documentação completa em inglês
-- [DESIGN.md](DESIGN.md) — explicação técnica de cada comando e decisão de desenho
-- [CHANGELOG.md](CHANGELOG.md) — histórico de versões
-- [SECURITY.md](SECURITY.md) — como reportar um problema de segurança
+- [COMECE-AQUI.md](COMECE-AQUI.md): guia passo a passo para quem não é técnico
+- [README.md](README.md): documentação completa em inglês
+- [DESIGN.md](DESIGN.md): explicação técnica de cada comando e decisão de desenho
+- [CHANGELOG.md](CHANGELOG.md): histórico de versões
+- [SECURITY.md](SECURITY.md): como reportar um problema de segurança
 
 ## Contribuir
 
