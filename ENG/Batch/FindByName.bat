@@ -93,10 +93,23 @@ if %count% gtr 0 (
 
     del "!vbsFile!" 2>nul
 
+    set "csvFile=!shortcutsFolder!\results.csv"
+    echo "Name","Type","Path" > "!csvFile!"
+    for /f "usebackq delims=" %%i in ("%resultsFile%") do (
+        if exist "%%i\" (
+            set "itype=Folder"
+        ) else (
+            set "itype=File"
+        )
+        for %%f in ("%%i") do set "iname=%%~nxf"
+        echo "!iname!","!itype!","%%i" >> "!csvFile!"
+    )
+
     echo.
     echo === COMPLETED ===
     echo Total shortcuts created: %count%
     echo Shortcuts folder: !shortcutsFolder!
+    echo Results list exported to: !csvFile!
     echo You can now access all found items from the shortcuts folder.
     echo.
 

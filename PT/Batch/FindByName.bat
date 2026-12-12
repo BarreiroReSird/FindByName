@@ -93,10 +93,23 @@ if %count% gtr 0 (
 
     del "!vbsFile!" 2>nul
 
+    set "csvFile=!shortcutsFolder!\results.csv"
+    echo "Nome","Tipo","Caminho" > "!csvFile!"
+    for /f "usebackq delims=" %%i in ("%resultsFile%") do (
+        if exist "%%i\" (
+            set "itype=Pasta"
+        ) else (
+            set "itype=Ficheiro"
+        )
+        for %%f in ("%%i") do set "iname=%%~nxf"
+        echo "!iname!","!itype!","%%i" >> "!csvFile!"
+    )
+
     echo.
     echo === CONCLUIDO ===
     echo Total de atalhos criados: %count%
     echo Pasta de atalhos: !shortcutsFolder!
+    echo Lista de resultados exportada para: !csvFile!
     echo Ja pode aceder a todos os itens encontrados a partir da pasta de atalhos.
     echo.
 

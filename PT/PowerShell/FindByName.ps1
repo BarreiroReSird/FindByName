@@ -123,9 +123,20 @@ if ($allResults.Count -gt 0) {
             Write-Host "Atalho criado: $(Split-Path $shortcutPath -Leaf)" -ForegroundColor Gray
         }
         
+        # Exportar lista de resultados para CSV (UTF-8 com BOM para o Excel ler acentos corretamente)
+        $csvPath = "$shortcutsFolder\results.csv"
+        $csvLines = @('"Nome","Tipo","Caminho"')
+        foreach ($item in $allResults) {
+            $csvType = if ($item.PSIsContainer) { "Pasta" } else { "Ficheiro" }
+            $csvLines += '"{0}","{1}","{2}"' -f $item.Name, $csvType, $item.FullName
+        }
+        $utf8Bom = New-Object System.Text.UTF8Encoding -ArgumentList $true
+        [System.IO.File]::WriteAllLines($csvPath, $csvLines, $utf8Bom)
+        
         Write-Host "`n=== CONCLUIDO ===" -ForegroundColor Green
         Write-Host "Total de atalhos criados: $($allResults.Count)" -ForegroundColor Cyan
         Write-Host "Pasta de atalhos: $shortcutsFolder" -ForegroundColor Cyan
+        Write-Host "Lista de resultados exportada para: $csvPath" -ForegroundColor Cyan
         Write-Host "Ja pode aceder a todos os itens encontrados a partir da pasta de atalhos." -ForegroundColor Yellow
         
         # Perguntar se o utilizador quer abrir a pasta de atalhos
