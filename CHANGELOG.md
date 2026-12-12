@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-12
+
+### Added
+
+- All variants now export the full results list to `results.csv` inside the timestamped shortcuts folder, with quoted `Name`, `Type` and `Path` columns. The PowerShell variant writes UTF-8 with BOM so Excel reads accented names correctly.
+
 ### Changed
 
 - Clarified that literal handling of `*`, `?`, `[` and `]` applies only to the PowerShell variant, and that PowerShell 3.0+ is the minimum.

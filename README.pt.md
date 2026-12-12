@@ -53,6 +53,7 @@ Os resultados aparecem no ecrã e é criada no Ambiente de Trabalho uma pasta co
 - Mostra o caminho de cada item e, na variante PowerShell, as datas de criação e modificação
 - Cria no Ambiente de Trabalho uma pasta com data/hora (`Resultados_Pesquisa_AAAAMMDD_HHMMSS` ou `Search_Results_YYYYMMDD_HHMMSS`)
 - Cria um atalho `.lnk` por resultado, sem sobrepor nomes repetidos (`foto.jpg.lnk`, `foto.jpg(1).lnk`, …)
+- Exporta a lista completa de resultados para `results.csv` dentro da pasta de atalhos, pronta a abrir no Excel
 - Pede confirmação antes de criar mais de 200 atalhos
 
 ## Sistemas suportados
@@ -157,7 +158,7 @@ Por velocidade e porque os resultados dessas pastas raramente são úteis ao uti
 Sim. Copia a pasta do projeto para a pen e executa `FindByName.bat`; ele pesquisa todas as unidades ligadas no momento.
 
 **Onde ficam os resultados?**
-Numa pasta com data/hora no Ambiente de Trabalho.
+Numa pasta com data/hora no Ambiente de Trabalho: um atalho `.lnk` por resultado e uma lista `results.csv` que podes abrir no Excel.
 
 ## Documentação
 

@@ -42,7 +42,7 @@ Se o Windows mostrar um aviso azul do SmartScreen, clica em **Mais informações
 
 <img src="assets/demo.svg" alt="Exemplo do FindByName a procurar por documentos" width="100%">
 
-No Ambiente de Trabalho aparece uma pasta chamada `Resultados_Pesquisa_AAAAMMDD_HHMMSS`. Dentro dela há um atalho para cada item encontrado.
+No Ambiente de Trabalho aparece uma pasta chamada `Resultados_Pesquisa_AAAAMMDD_HHMMSS`. Dentro dela há um atalho para cada item encontrado e um ficheiro `results.csv` com a lista completa (nome, tipo e caminho), que podes abrir no Excel.
 
 ## Como limpar restos com segurança
 

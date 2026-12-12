@@ -1,5 +1,13 @@
 # LOGS
 
+## 2026-12-12
+
+- v1.0.1: all four variants now write `results.csv` inside the timestamped shortcuts folder, with quoted Name/Type/Path columns.
+- PowerShell variants write the CSV as UTF-8 with BOM via `System.IO.File.WriteAllLines` so Excel reads accented names correctly; kept `New-Object` instead of `::new()` for PowerShell 3.0 compatibility.
+- Batch variants build the CSV with quoted fields inside the existing results loop; verified that names containing commas stay valid.
+- Updated `CHANGELOG.md` (new 1.0.1 section), `README.md`, `README.pt.md`, `README.txt`, `LEIAME.txt`, `COMECE-AQUI.md`, `DESIGN.md`, `TASKS.md` and this file.
+- Added a gitignored `local/` folder for private notes, following the pattern used in other projects.
+
 ## 2026-12-04
 
 - License switched from MIT to GPL-3.0; `LICENSE`, `README.md`, `README.pt.md` and `assets/banner.svg` updated.

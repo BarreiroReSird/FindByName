@@ -399,12 +399,38 @@ Write-Host "Created shortcut: $(Split-Path $shortcutPath -Leaf)" -ForegroundColo
 
 ---
 
-## Section 15: Completion Summary (Lines 126-129)
+## Section 15: Results CSV Export
+
+```powershell
+$csvPath = "$shortcutsFolder\results.csv"
+$csvLines = @('"Name","Type","Path"')
+foreach ($item in $allResults) {
+    $csvType = if ($item.PSIsContainer) { "Folder" } else { "File" }
+    $csvLines += '"{0}","{1}","{2}"' -f $item.Name, $csvType, $item.FullName
+}
+$utf8Bom = New-Object System.Text.UTF8Encoding -ArgumentList $true
+[System.IO.File]::WriteAllLines($csvPath, $csvLines, $utf8Bom)
+```
+
+**What it does:** Writes a `results.csv` file next to the shortcuts, with one row per found item.
+
+**Why CSV:** Shortcuts are great for opening items, but a spreadsheet is better for reviewing, filtering and reusing the list (for example, pasting paths into another tool or sharing the results).
+
+**Why quote every field:** Names and paths can contain commas. Quoting every field keeps the CSV valid regardless of content. Windows file names cannot contain `"`, so no escaping is needed.
+
+**Why UTF-8 with BOM:** `[System.Text.UTF8Encoding]::new($true)` emits the byte-order mark. Without it, Excel may misread accented characters (common in Portuguese paths) and show mojibake. `New-Object` is used instead of `::new()` because the script targets PowerShell 3.0+, where the static `new()` method does not exist.
+
+**Why `[System.IO.File]::WriteAllLines`:** Writes the whole file in one call instead of looping with `Add-Content`, which is faster and avoids repeated file opens.
+
+---
+
+## Section 16: Completion Summary (Lines 137-140)
 
 ```powershell
 Write-Host "`n=== COMPLETED ===" -ForegroundColor Green
 Write-Host "Total shortcuts created: $($allResults.Count)" -ForegroundColor Cyan
 Write-Host "Shortcuts folder: $shortcutsFolder" -ForegroundColor Cyan
+Write-Host "Results list exported to: $csvPath" -ForegroundColor Cyan
 Write-Host "You can now access all found items from the shortcuts folder." -ForegroundColor Yellow
 ```
 
@@ -416,7 +442,7 @@ Write-Host "You can now access all found items from the shortcuts folder." -Fore
 
 ---
 
-## Section 16: Optional Folder Open (Lines 132-135)
+## Section 17: Optional Folder Open (Lines 132-135)
 
 ```powershell
 $openFolder = Read-Host "`nOpen shortcuts folder? (Y/N)"
@@ -435,7 +461,7 @@ if ($openFolder -eq "Y" -or $openFolder -eq "y") {
 
 ---
 
-## Section 17: No Results Found (Lines 143-147)
+## Section 18: No Results Found (Lines 143-147)
 
 ```powershell
 } else {
@@ -459,7 +485,7 @@ if ($openFolder -eq "Y" -or $openFolder -eq "y") {
 
 ---
 
-## Section 18: Final Message (Line 150)
+## Section 19: Final Message (Line 150)
 
 ```powershell
 Write-Host "`nSearch completed!" -ForegroundColor Green
@@ -473,7 +499,7 @@ Write-Host "`nSearch completed!" -ForegroundColor Green
 
 ---
 
-## Section 19: Root Launcher (`FindByName.bat`)
+## Section 20: Root Launcher (`FindByName.bat`)
 
 ```bat
 :menu
@@ -521,5 +547,6 @@ goto menu
 | Localize Desktop path             | PowerShell uses `GetFolderPath`; Batch reads the known-folder registry value            |
 | PowerShell version check          | Falls back to Batch when PowerShell is older than 3.0, matching the script requirements |
 | 200-result safety cap             | Prevents flooding the Desktop with thousands of shortcuts                               |
+| CSV results export                | Gives users a reusable list that opens cleanly in Excel                                 |
 | Root bilingual launcher           | Single double-click entry point; no language guesswork needed                           |
 | Batch double backslash in findstr | A trailing `\` before a quote is an escaped quote in `cmd.exe`, which breaks the filter |
