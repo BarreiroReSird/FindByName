@@ -229,6 +229,8 @@ WHAT THE TOOL DOES
   or
   Resultados_Pesquisa_AAAAMMDD_HHMMSS  (PT version)
 - Inside that folder, creates a shortcut (.lnk) for each found item
+- Also exports the full results list to results.csv inside that
+   folder (Name, Type and Path columns), ready to open in Excel
 - If items share the same name, a number in parentheses is added
    to avoid any overwrite:
   Documents(1).lnk, Documents(2).lnk, etc.

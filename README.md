@@ -53,6 +53,7 @@ The results appear on screen and a timestamped folder of shortcuts is created on
 - Shows each item's path and, in the PowerShell variant, creation and modification dates
 - Creates a timestamped folder on the Desktop (`Search_Results_YYYYMMDD_HHMMSS` or `Resultados_Pesquisa_AAAAMMDD_HHMMSS`)
 - Creates one `.lnk` shortcut per result and deduplicates repeated names (`photo.jpg.lnk`, `photo.jpg(1).lnk`, …)
+- Exports the full results list to `results.csv` inside the shortcuts folder, ready to open in Excel
 - Asks for confirmation before it creates more than 200 shortcuts
 
 ## Supported systems
@@ -116,7 +117,7 @@ For speed, and because results there are rarely useful to regular users. You can
 Yes. Copy the project folder to the drive and run `FindByName.bat`; it searches every drive currently connected.
 
 **Where are the results?**
-In a timestamped folder on your Desktop.
+In a timestamped folder on your Desktop: one `.lnk` shortcut per result plus a `results.csv` list you can open in Excel.
 
 ## Documentation
 

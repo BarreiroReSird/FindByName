@@ -228,6 +228,9 @@ O QUE A FERRAMENTA FAZ
   ou
   Search_Results_AAAAMMDD_HHMMSS       (na versao ENG)
 - Dentro dessa pasta, cria um atalho (.lnk) para cada item encontrado
+- Exporta tambem a lista completa de resultados para results.csv
+  nessa mesma pasta (colunas Nome, Tipo e Caminho), pronta a abrir
+  no Excel
 - Se existirem itens com o mesmo nome, adiciona um numero entre
   parentesis para evitar sobreposicao:
   Documentos(1).lnk, Documentos(2).lnk, etc.

@@ -123,9 +123,20 @@ if ($allResults.Count -gt 0) {
             Write-Host "Created shortcut: $(Split-Path $shortcutPath -Leaf)" -ForegroundColor Gray
         }
         
+        # Export results list to CSV (UTF-8 with BOM so Excel reads accents correctly)
+        $csvPath = "$shortcutsFolder\results.csv"
+        $csvLines = @('"Name","Type","Path"')
+        foreach ($item in $allResults) {
+            $csvType = if ($item.PSIsContainer) { "Folder" } else { "File" }
+            $csvLines += '"{0}","{1}","{2}"' -f $item.Name, $csvType, $item.FullName
+        }
+        $utf8Bom = New-Object System.Text.UTF8Encoding -ArgumentList $true
+        [System.IO.File]::WriteAllLines($csvPath, $csvLines, $utf8Bom)
+        
         Write-Host "`n=== COMPLETED ===" -ForegroundColor Green
         Write-Host "Total shortcuts created: $($allResults.Count)" -ForegroundColor Cyan
         Write-Host "Shortcuts folder: $shortcutsFolder" -ForegroundColor Cyan
+        Write-Host "Results list exported to: $csvPath" -ForegroundColor Cyan
         Write-Host "You can now access all found items from the shortcuts folder." -ForegroundColor Yellow
         
         # Ask if user wants to open the shortcuts folder

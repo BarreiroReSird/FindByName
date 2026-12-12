@@ -3,3 +3,6 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
+
+# Notas privadas e dados locais / Private notes and local data
+local/

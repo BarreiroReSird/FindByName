@@ -18,6 +18,7 @@
 - [x] Scope for now: search by name and create shortcuts only. No automatic cleanup.
 - [x] Repository polish: banner, demo image, docs, templates, CI and changelog.
 - [x] Corrected Batch Desktop resolution, shortcut deduplication and PowerShell version fallback; clarified wildcard and version requirements.
+- [x] v1.0.1: all variants export `results.csv` next to the shortcuts (UTF-8 BOM in PowerShell so Excel reads accents).
 
 ## Studies to do
 
